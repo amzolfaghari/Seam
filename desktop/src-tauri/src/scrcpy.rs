@@ -23,22 +23,11 @@ const ADB_CMD_TIMEOUT: Duration = Duration::from_secs(7);
 const CREATE_NO_WINDOW: u32 = 0x0800_0000;
 
 fn configure_tokio_cmd(cmd: &mut Command) {
-    #[cfg(target_os = "windows")]
-    {
-        cmd.creation_flags(CREATE_NO_WINDOW);
-    }
-    #[cfg(not(target_os = "windows"))]
-    let _ = cmd;
+    crate::host_cmd::sanitize_tokio_cmd(cmd);
 }
 
 pub(crate) fn configure_std_cmd(cmd: &mut std::process::Command) {
-    #[cfg(target_os = "windows")]
-    {
-        use std::os::windows::process::CommandExt;
-        cmd.creation_flags(CREATE_NO_WINDOW);
-    }
-    #[cfg(not(target_os = "windows"))]
-    let _ = cmd;
+    crate::host_cmd::sanitize_std_cmd(cmd);
 }
 
 #[derive(Debug, Clone, Serialize)]
@@ -147,15 +136,28 @@ async fn probe_version(bin: &PathBuf, arg: &str) -> Option<String> {
         .stderr(Stdio::piped());
     configure_tokio_cmd(&mut cmd);
 
-    let out = tokio::time::timeout(Duration::from_secs(3), cmd.output())
-        .await
-        .ok()?
-        .ok()?;
-    if !out.status.success() {
-        return None;
-    }
+    let out = match tokio::time::timeout(Duration::from_secs(3), cmd.output()).await {
+        Ok(Ok(o)) => o,
+        Ok(Err(e)) => {
+            log::warn!("failed running {} {arg}: {e}", bin.display());
+            return None;
+        }
+        Err(_) => {
+            log::warn!("timed out running {} {arg}", bin.display());
+            return None;
+        }
+    };
     let stdout = String::from_utf8_lossy(&out.stdout);
     let stderr = String::from_utf8_lossy(&out.stderr);
+    if !out.status.success() {
+        log::warn!(
+            "{} {arg} exited with {:?}: {}",
+            bin.display(),
+            out.status.code(),
+            stderr.trim()
+        );
+        return None;
+    }
     first_line(&stdout).or_else(|| first_line(&stderr))
 }
 
@@ -165,31 +167,32 @@ pub(crate) fn adb_candidates() -> Vec<PathBuf> {
     #[cfg(not(target_os = "windows"))]
     let exe = "adb";
 
-    let mut list = vec![PathBuf::from(exe)];
+    let mut extra = Vec::new();
     for var in ["ANDROID_HOME", "ANDROID_SDK_ROOT"] {
         if let Ok(sdk) = std::env::var(var) {
-            list.push(PathBuf::from(sdk).join("platform-tools").join(exe));
+            extra.push(PathBuf::from(sdk).join("platform-tools").join(exe));
         }
     }
 
     #[cfg(target_os = "linux")]
     {
-        list.push(PathBuf::from("/opt/android-sdk/platform-tools/adb"));
-        list.push(PathBuf::from("/usr/bin/adb"));
-        list.push(PathBuf::from("/usr/local/bin/adb"));
+        extra.push(PathBuf::from("/opt/android-sdk/platform-tools/adb"));
         if let Ok(home) = std::env::var("HOME") {
-            list.push(PathBuf::from(home).join("Android/Sdk/platform-tools/adb"));
+            extra.push(PathBuf::from(home).join("Android/Sdk/platform-tools/adb"));
         }
     }
 
     #[cfg(target_os = "windows")]
     {
         if let Ok(local) = std::env::var("LOCALAPPDATA") {
-            list.push(PathBuf::from(local).join("Android\\Sdk\\platform-tools\\adb.exe"));
+            extra.push(PathBuf::from(local).join("Android\\Sdk\\platform-tools\\adb.exe"));
         }
     }
 
-    list
+    if let Some(resolved) = crate::host_cmd::find_host_binary(exe, &extra) {
+        extra.insert(0, resolved);
+    }
+    extra
 }
 
 fn scrcpy_candidates() -> Vec<PathBuf> {
@@ -198,26 +201,22 @@ fn scrcpy_candidates() -> Vec<PathBuf> {
     #[cfg(not(target_os = "windows"))]
     let exe = "scrcpy";
 
-    let mut list = vec![PathBuf::from(exe)];
-
-    #[cfg(target_os = "linux")]
-    {
-        list.push(PathBuf::from("/usr/bin/scrcpy"));
-        list.push(PathBuf::from("/usr/local/bin/scrcpy"));
-        list.push(PathBuf::from("/snap/bin/scrcpy"));
-    }
+    let mut extra = Vec::new();
 
     #[cfg(target_os = "windows")]
     {
         if let Ok(local) = std::env::var("LOCALAPPDATA") {
-            list.push(PathBuf::from(local).join("Microsoft\\WinGet\\Links\\scrcpy.exe"));
+            extra.push(PathBuf::from(local).join("Microsoft\\WinGet\\Links\\scrcpy.exe"));
         }
         if let Ok(pf) = std::env::var("ProgramFiles") {
-            list.push(PathBuf::from(pf).join("scrcpy\\scrcpy.exe"));
+            extra.push(PathBuf::from(pf).join("scrcpy\\scrcpy.exe"));
         }
     }
 
-    list
+    if let Some(resolved) = crate::host_cmd::find_host_binary(exe, &extra) {
+        extra.insert(0, resolved);
+    }
+    extra
 }
 
 pub(crate) async fn resolve_adb() -> (PathBuf, Option<String>) {

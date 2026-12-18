@@ -1,4 +1,8 @@
+import { api, inTauri } from "./ipc";
 import type { SoundPreferences } from "./types";
+
+export const isLinuxNativeAudio = (): boolean =>
+  typeof navigator !== "undefined" && /Linux/i.test(navigator.userAgent) && inTauri();
 
 export const DEFAULT_SOUND_PREFS: SoundPreferences = {
   enabled: true,
@@ -172,6 +176,10 @@ function scheduleTone(
  * Crisp two-note ascending chime (`C6 -> G6` soft bell harmonic) for incoming SMS.
  */
 export function playSmsChime(volumePct = 75): void {
+  if (isLinuxNativeAudio()) {
+    void api.sound.playCue("sms", Math.round(volumePct)).catch(() => {});
+    return;
+  }
   const master = clampGain(volumePct);
   if (master <= 0.0001) return;
   const ctx = getAudioContext();
@@ -221,6 +229,10 @@ export function playSmsChime(volumePct = 75): void {
  * Warmer, rounded marimba double-tap (`E5 -> A5`) for social & general app notifications.
  */
 export function playAppNotificationSound(volumePct = 75): void {
+  if (isLinuxNativeAudio()) {
+    void api.sound.playCue("app", Math.round(volumePct)).catch(() => {});
+    return;
+  }
   const master = clampGain(volumePct);
   if (master <= 0.0001) return;
   const ctx = getAudioContext();
@@ -269,6 +281,11 @@ export function playAppNotificationSound(volumePct = 75): void {
 }
 
 function playRingtonePhrase(volumePct: number, trackForCancel: boolean): void {
+  if (isLinuxNativeAudio()) {
+    if (trackForCancel && ringtoneTimerId === null) return;
+    void api.sound.playCue("call", Math.round(volumePct)).catch(() => {});
+    return;
+  }
   const master = clampGain(volumePct);
   if (master <= 0.0001) return;
   const ctx = getAudioContext();

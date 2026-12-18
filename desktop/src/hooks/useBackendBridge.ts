@@ -3,6 +3,7 @@ import { getDictionary, interpolate, translateBackendError } from "@/i18n/useI18
 import { api, on } from "@/lib/ipc";
 import {
   initSoundEngineUnlock,
+  isLinuxNativeAudio,
   startCallRingtone,
   stopCallRingtone,
   triggerNotificationAudio,
@@ -18,6 +19,7 @@ export function useBackendBridge(): void {
   const activeCall = useApp((s) => s.activeCall);
 
   useEffect(() => {
+    void api.sound.syncPrefs(soundPrefs).catch(() => {});
     updateCallRingtoneVolume(soundPrefs.volume);
     if (!soundPrefs.enabled || !soundPrefs.callRingtone) {
       stopCallRingtone();
@@ -25,6 +27,7 @@ export function useBackendBridge(): void {
       startCallRingtone(soundPrefs.volume);
     }
   }, [
+    soundPrefs,
     soundPrefs.enabled,
     soundPrefs.callRingtone,
     soundPrefs.volume,
@@ -72,7 +75,7 @@ export function useBackendBridge(): void {
             (x) => x.key === n.key && x.text === n.text && x.bigText === n.bigText,
           );
         s.upsertNotification(n);
-        if (!n.isOngoing && !alreadyExists) {
+        if (!n.isOngoing && !alreadyExists && !isLinuxNativeAudio()) {
           triggerNotificationAudio(n.packageName, useApp.getState().soundPrefs);
         }
       }),
@@ -146,7 +149,7 @@ export function useBackendBridge(): void {
       }),
       subscribe("sms_live_updated", (upd) => {
         s.applySmsLiveUpdate(upd);
-        if (upd.latestMessage.direction === "incoming") {
+        if (upd.latestMessage.direction === "incoming" && !isLinuxNativeAudio()) {
           triggerSmsAudio(useApp.getState().soundPrefs);
         }
       }),

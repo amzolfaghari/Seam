@@ -403,3 +403,15 @@ pub fn send_sms(
     )?;
     Ok(request_id)
 }
+
+#[tauri::command]
+pub fn sync_sound_prefs(st: State<'_, AppState>, prefs: crate::audio::AudioPreferences) {
+    *st.audio_prefs.write() = prefs;
+}
+
+#[tauri::command]
+pub fn play_sound_cue(app: AppHandle, kind: String, volume: u8) {
+    if let Some(cue) = crate::audio::SoundCue::from_str(&kind) {
+        crate::audio::play_cue(&app, cue, volume);
+    }
+}

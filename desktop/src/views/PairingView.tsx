@@ -358,7 +358,7 @@ export function PairingView() {
                     disabled={modeBusy}
                     onClick={() => void handleModeChange(m.id)}
                     className={cn(
-                      "flex flex-col items-start rounded-xl border px-3.5 py-2.5 text-start transition-all",
+                      "flex flex-col items-start rounded-xl border px-3.5 py-2.5 text-start transition-colors",
                       active
                         ? accent.activeCardStyle
                         : "border-transparent hover:bg-hover",

@@ -223,7 +223,7 @@ fun PermissionsOnboardingScreen(
             ObsidianButton(
                 text = stringResource(R.string.perm_onboarding_continue),
                 tone = ObsidianButtonTone.Primary,
-                enabled = snap.notificationAccess,
+                enabled = true,
                 height = 44.dp,
                 modifier = Modifier.fillMaxWidth(),
                 onClick = onContinue,
@@ -387,6 +387,7 @@ private fun PermissionsChecklistBody(
         }
 
         item {
+            val needsRestrictedHint = !snap.notificationAccess && Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU
             PermissionRowCard(
                 title = stringResource(R.string.perm_notif_access_title),
                 description = stringResource(R.string.perm_notif_access_desc),
@@ -398,6 +399,27 @@ private fun PermissionsChecklistBody(
                         Intent(Settings.ACTION_NOTIFICATION_LISTENER_SETTINGS)
                             .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK),
                     )
+                },
+                helperNote = if (needsRestrictedHint) {
+                    stringResource(R.string.perm_notif_access_sideload_hint)
+                } else {
+                    null
+                },
+                secondaryActionLabel = if (needsRestrictedHint) {
+                    stringResource(R.string.perm_action_open_app_info)
+                } else {
+                    null
+                },
+                onSecondaryAction = if (needsRestrictedHint) {
+                    {
+                        val appInfoIntent = Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS).apply {
+                            data = Uri.parse("package:${context.packageName}")
+                            addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
+                        }
+                        context.startActivity(appInfoIntent)
+                    }
+                } else {
+                    null
                 },
             )
         }
@@ -557,6 +579,9 @@ private fun PermissionRowCard(
     granted: Boolean,
     actionLabel: String,
     onEnable: () -> Unit,
+    helperNote: String? = null,
+    secondaryActionLabel: String? = null,
+    onSecondaryAction: (() -> Unit)? = null,
 ) {
     val colors = pulseColors()
     ObsidianCard(
@@ -595,6 +620,15 @@ private fun PermissionRowCard(
                 )
             }
         }
+        if (!helperNote.isNullOrBlank()) {
+            Spacer(modifier = Modifier.height(8.dp))
+            Text(
+                text = helperNote,
+                style = MaterialTheme.typography.labelMedium.copy(
+                    color = colors.amber,
+                ),
+            )
+        }
         Spacer(modifier = Modifier.height(10.dp))
         Row(
             modifier = Modifier.fillMaxWidth(),
@@ -616,12 +650,25 @@ private fun PermissionRowCard(
                     modifier = Modifier.size(20.dp),
                 )
             } else {
-                ObsidianButton(
-                    text = actionLabel,
-                    tone = ObsidianButtonTone.Accent,
-                    height = 34.dp,
-                    onClick = onEnable,
-                )
+                Row(
+                    horizontalArrangement = Arrangement.spacedBy(8.dp),
+                    verticalAlignment = Alignment.CenterVertically,
+                ) {
+                    if (!secondaryActionLabel.isNullOrBlank() && onSecondaryAction != null) {
+                        ObsidianButton(
+                            text = secondaryActionLabel,
+                            tone = ObsidianButtonTone.Secondary,
+                            height = 34.dp,
+                            onClick = onSecondaryAction,
+                        )
+                    }
+                    ObsidianButton(
+                        text = actionLabel,
+                        tone = ObsidianButtonTone.Accent,
+                        height = 34.dp,
+                        onClick = onEnable,
+                    )
+                }
             }
         }
     }

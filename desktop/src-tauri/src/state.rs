@@ -90,6 +90,7 @@ pub struct RecentReply {
 pub struct AppState {
     pub store: Store,
     pub settings: RwLock<Settings>,
+    pub audio_prefs: RwLock<crate::audio::AudioPreferences>,
     pub identity: RwLock<Identity>,
     pub conn: Mutex<Option<ActiveConnection>>,
     pub server_task: Mutex<Option<tauri::async_runtime::JoinHandle<()>>>,
@@ -121,6 +122,7 @@ impl AppState {
         Self {
             store,
             settings: RwLock::new(settings),
+            audio_prefs: RwLock::new(crate::audio::AudioPreferences::default()),
             identity: RwLock::new(identity),
             conn: Mutex::new(None),
             server_task: Mutex::new(None),

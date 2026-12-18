@@ -25,6 +25,7 @@ import type {
   ScrcpyStatus,
   ServerStatus,
   Settings,
+  SoundPreferences,
   SmsMessagesResponse,
   SmsSendResult,
   SmsThreadsResponse,
@@ -121,6 +122,11 @@ export const api = {
       call<string>("request_sms_messages", { threadId, address, limit }),
     send: (address: string, body: string, subscriptionId?: number | null) =>
       call<string>("send_sms", { address, body, subscriptionId }),
+  },
+  sound: {
+    syncPrefs: (prefs: SoundPreferences) => call<void>("sync_sound_prefs", { prefs }),
+    playCue: (kind: "sms" | "app" | "call", volume: number) =>
+      call<void>("play_sound_cue", { kind, volume }),
   },
 };
 

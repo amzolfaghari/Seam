@@ -112,6 +112,10 @@ export function FilesView() {
   );
 
   useEffect(() => {
+    void api.files.list().then(setFileTransfers).catch(() => {});
+  }, [setFileTransfers]);
+
+  useEffect(() => {
     if (!inTauri()) return;
     let active = true;
     const unlistenPromise = getCurrentWebview().onDragDropEvent((event) => {
@@ -273,7 +277,7 @@ export function FilesView() {
               }
             }}
             className={cn(
-              "group relative flex flex-col items-center justify-center rounded-2xl border border-dashed px-6 py-9 text-center transition-all",
+              "group relative flex flex-col items-center justify-center rounded-2xl border border-dashed px-6 py-9 text-center transition-colors",
               isDragging && canTransfer
                 ? "cursor-pointer border-[var(--accent-primary)] bg-accent-soft"
                 : canTransfer

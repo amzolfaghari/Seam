@@ -1,6 +1,6 @@
 [package]
 name = "seam"
-version = "0.1.0"
+version = "0.1.1"
 description = "Seam — fast, beautiful desktop companion for Android"
 authors = ["Seam"]
 edition = "2021"

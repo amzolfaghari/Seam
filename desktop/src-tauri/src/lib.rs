@@ -1,5 +1,6 @@
 //! Seam desktop backend.
 
+mod audio;
 mod bluetooth;
 mod clipboard;
 mod commands;
@@ -8,6 +9,7 @@ mod files;
 #[cfg(target_os = "linux")]
 mod gtk_layer_shell;
 mod handlers;
+mod host_cmd;
 mod mdns;
 mod network;
 mod otp;
@@ -116,6 +118,8 @@ pub fn run() {
             commands::request_sms_threads,
             commands::request_sms_messages,
             commands::send_sms,
+            commands::sync_sound_prefs,
+            commands::play_sound_cue,
             usb_bridge::get_usb_bridge_status,
             usb_bridge::set_usb_auto_bridge,
             usb_bridge::setup_usb_reverse,

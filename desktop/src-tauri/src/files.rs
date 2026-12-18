@@ -599,30 +599,40 @@ fn show_file_received_toast(app: &AppHandle, item: &FileTransferItem) {
     let size_text = format_bytes(item.size_bytes);
     let ts = now_ms();
 
-    if settings.notification_style == NotificationStyle::Custom {
-        let ev = NotificationEvent {
-            notification: NotificationPostedPayload {
-                key: format!("file::{}", item.transfer_id),
-                package_name: "app.seam.files".to_string(),
-                app_name: device_name,
-                title: item.file_name.clone(),
-                text: size_text,
-                big_text: None,
-                sub_text: None,
-                posted_at: ts,
-                can_reply: false,
-                is_ongoing: false,
-                category: Some("file".to_string()),
-                icon_base64: None,
-            },
-            otp: None,
-            received_at: ts,
-            toast_kind: ToastKind::File,
-            auto_copied: false,
-            toast_duration_ms: Some(6_000),
-            file_path: Some(saved_path),
-        };
-        toast::push(app, ev);
+    #[cfg(target_os = "linux")]
+    crate::audio::play_for_file(app);
+
+    let payload = NotificationPostedPayload {
+        key: format!("file::{}", item.transfer_id),
+        package_name: "app.seam.files".to_string(),
+        app_name: device_name,
+        title: item.file_name.clone(),
+        text: size_text,
+        big_text: None,
+        sub_text: None,
+        posted_at: ts,
+        can_reply: false,
+        is_ongoing: false,
+        category: Some("file".to_string()),
+        icon_base64: None,
+    };
+
+    match settings.notification_style {
+        NotificationStyle::Custom => {
+            let ev = NotificationEvent {
+                notification: payload,
+                otp: None,
+                received_at: ts,
+                toast_kind: ToastKind::File,
+                auto_copied: false,
+                toast_duration_ms: Some(6_000),
+                file_path: Some(saved_path),
+            };
+            toast::push(app, ev);
+        }
+        NotificationStyle::Native => {
+            crate::handlers::show_native_os_notification(app, &payload, None);
+        }
     }
 }
 
@@ -1314,12 +1324,15 @@ pub fn open_file_path(path: String) -> Result<(), String> {
 
     #[cfg(target_os = "linux")]
     {
-        std::process::Command::new("xdg-open")
-            .arg(p)
+        let bin = crate::host_cmd::find_host_binary("xdg-open", &[])
+            .unwrap_or_else(|| PathBuf::from("xdg-open"));
+        let mut cmd = std::process::Command::new(bin);
+        cmd.arg(p)
             .stdin(Stdio::null())
             .stdout(Stdio::null())
-            .stderr(Stdio::null())
-            .spawn()
+            .stderr(Stdio::null());
+        crate::host_cmd::sanitize_std_cmd(&mut cmd);
+        cmd.spawn()
             .map_err(|e| format!("Failed to open file: {e}"))?;
     }
     #[cfg(target_os = "windows")]
@@ -1364,8 +1377,9 @@ pub fn reveal_file_in_folder(path: String) -> Result<(), String> {
     {
         let abs = std::fs::canonicalize(p).unwrap_or_else(|_| p.to_path_buf());
         let file_uri = format!("file://{}", abs.display());
-        let dbus_ok = std::process::Command::new("gdbus")
-            .args([
+        let dbus_ok = if let Some(gdbus) = crate::host_cmd::find_host_binary("gdbus", &[]) {
+            let mut cmd = std::process::Command::new(gdbus);
+            cmd.args([
                 "call",
                 "--session",
                 "--dest",
@@ -1379,17 +1393,23 @@ pub fn reveal_file_in_folder(path: String) -> Result<(), String> {
             ])
             .stdin(Stdio::null())
             .stdout(Stdio::null())
-            .stderr(Stdio::null())
-            .status()
-            .is_ok_and(|s| s.success());
+            .stderr(Stdio::null());
+            crate::host_cmd::sanitize_std_cmd(&mut cmd);
+            cmd.status().is_ok_and(|s| s.success())
+        } else {
+            false
+        };
         if !dbus_ok {
             let parent = abs.parent().unwrap_or(&abs);
-            std::process::Command::new("xdg-open")
-                .arg(parent)
+            let bin = crate::host_cmd::find_host_binary("xdg-open", &[])
+                .unwrap_or_else(|| PathBuf::from("xdg-open"));
+            let mut cmd = std::process::Command::new(bin);
+            cmd.arg(parent)
                 .stdin(Stdio::null())
                 .stdout(Stdio::null())
-                .stderr(Stdio::null())
-                .spawn()
+                .stderr(Stdio::null());
+            crate::host_cmd::sanitize_std_cmd(&mut cmd);
+            cmd.spawn()
                 .map_err(|e| format!("Failed to open folder: {e}"))?;
         }
     }

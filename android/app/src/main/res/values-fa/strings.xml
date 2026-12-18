@@ -168,7 +168,7 @@
     <string name="perm_onboarding_title">تکمیل راه‌اندازی</string>
     <string name="perm_onboarding_subtitle">دسترسی‌های لازم را بدهید تا Seam اعلان‌ها، تماس‌ها و پیامک‌ها را همگام‌سازی کرده و اتصال را پایدار نگه دارد.</string>
     <string name="perm_onboarding_continue">ورود به Seam</string>
-    <string name="perm_onboarding_enable_notif_hint">برای ادامه، دسترسی اعلان‌ها را فعال کنید یا فعلاً رد شوید.</string>
+    <string name="perm_onboarding_enable_notif_hint">می‌توانید دسترسی‌ها را الان یا بعداً در بخش تنظیمات فعال کنید.</string>
     <string name="perm_onboarding_skip">فعلاً رد شو</string>
     <string name="perm_manage_title">دسترسی‌ها</string>
     <string name="perm_manage_back">بازگشت</string>
@@ -182,6 +182,8 @@
     <string name="perm_section_core">دسترسی‌های اصلی</string>
     <string name="perm_notif_access_title">دسترسی به اعلان‌ها</string>
     <string name="perm_notif_access_desc">به Seam اجازه می‌دهد اعلان‌های گوشی را در رایانه نمایش داده و پاسخ سریع ارسال کند.</string>
+    <string name="perm_notif_access_sideload_hint">در اندروید ۱۳+، ابتدا در اطلاعات برنامه منوی ⋮ ← اجازه تنظیمات محدود (Allow restricted settings) را بزنید.</string>
+    <string name="perm_action_open_app_info">اطلاعات برنامه</string>
     <string name="perm_post_notifs_title">نمایش اعلان وضعیت</string>
     <string name="perm_post_notifs_desc">نمایش نشانگر اتصال پایدار برای جلوگیری از قطع همگام‌سازی در پس‌زمینه.</string>
     <string name="perm_battery_title">مصرف باتری نامحدود</string>

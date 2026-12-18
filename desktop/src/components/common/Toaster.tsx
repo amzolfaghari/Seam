@@ -24,7 +24,7 @@ export function Toaster() {
             exit={{ opacity: 0, x: 24, transition: { duration: 0.15 } }}
             transition={{ type: "spring", stiffness: 420, damping: 32 }}
             onClick={() => dismiss(t.id)}
-            className="pointer-events-auto flex w-full items-center gap-2.5 rounded-lg border border-line-strong bg-raised/95 px-3 py-2.5 text-start text-[13px] text-fg shadow-pop backdrop-blur"
+            className="pointer-events-auto flex w-full items-center gap-2.5 rounded-lg border border-line-strong bg-raised px-3 py-2.5 text-start text-[13px] text-fg shadow-pop"
           >
             {ICONS[t.kind]}
             <span dir="auto" className="min-w-0 flex-1 truncate">

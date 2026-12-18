@@ -72,6 +72,10 @@ pub fn handle_incoming(app: &AppHandle, env: Envelope) {
         kind::SMS_UPDATED => env
             .parse_payload::<SmsUpdatedPayload>()
             .map(|upd| {
+                #[cfg(target_os = "linux")]
+                if upd.latest_message.direction == "incoming" {
+                    crate::audio::play_for_sms(app);
+                }
                 let _ = app.emit(events::SMS_LIVE_UPDATED, upd);
             }),
         kind::FILE_UPLOAD_INIT => env
@@ -185,6 +189,11 @@ fn on_notification(app: &AppHandle, n: NotificationPostedPayload) {
         );
     }
 
+    if !n.is_ongoing {
+        #[cfg(target_os = "linux")]
+        crate::audio::play_for_notification(app, &n.package_name);
+    }
+
     if settings.native_notifications && !n.is_ongoing {
         match settings.notification_style {
             NotificationStyle::Custom => {
@@ -197,7 +206,7 @@ fn on_notification(app: &AppHandle, n: NotificationPostedPayload) {
     }
 }
 
-fn show_native_os_notification(
+pub(crate) fn show_native_os_notification(
     app: &AppHandle,
     n: &NotificationPostedPayload,
     otp: Option<&str>,

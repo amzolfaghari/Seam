@@ -168,7 +168,7 @@
     <string name="perm_onboarding_title">Finish Setup</string>
     <string name="perm_onboarding_subtitle">Grant permissions so Seam can mirror notifications, handle calls and messages, and stay connected.</string>
     <string name="perm_onboarding_continue">Continue to Seam</string>
-    <string name="perm_onboarding_enable_notif_hint">Enable Notification Access above to continue, or skip for now.</string>
+    <string name="perm_onboarding_enable_notif_hint">You can grant permissions now or enable them anytime in Settings.</string>
     <string name="perm_onboarding_skip">Skip for now</string>
     <string name="perm_manage_title">Permissions</string>
     <string name="perm_manage_back">Back</string>
@@ -182,6 +182,8 @@
     <string name="perm_section_core">Core Access</string>
     <string name="perm_notif_access_title">Notification Access</string>
     <string name="perm_notif_access_desc">Lets Seam mirror incoming alerts to your PC and send quick replies.</string>
+    <string name="perm_notif_access_sideload_hint">Sideloaded on Android 13+? Open App Info → ⋮ → Allow restricted settings first.</string>
+    <string name="perm_action_open_app_info">Open App Info</string>
     <string name="perm_post_notifs_title">Status Notifications</string>
     <string name="perm_post_notifs_desc">Allows the persistent connection indicator to keep background sync reliable.</string>
     <string name="perm_battery_title">Unrestricted Battery</string>
