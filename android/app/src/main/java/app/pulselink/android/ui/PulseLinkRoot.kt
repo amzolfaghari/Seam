@@ -1,5 +1,6 @@
 package app.pulselink.android.ui
 
+import android.content.Intent
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.annotation.StringRes
@@ -113,6 +114,14 @@ fun PulseLinkRoot(app: PulseLinkApp) {
         ActivityResultContracts.OpenMultipleDocuments(),
     ) { uris ->
         if (uris.isNotEmpty()) {
+            uris.forEach { uri ->
+                runCatching {
+                    context.contentResolver.takePersistableUriPermission(
+                        uri,
+                        Intent.FLAG_GRANT_READ_URI_PERMISSION,
+                    )
+                }
+            }
             app.fileTransferManager.enqueueUploads(uris)
             showMessage(context.getString(R.string.snackbar_sending_files, uris.size))
         }

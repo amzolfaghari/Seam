@@ -1,6 +1,5 @@
 package app.pulselink.android.ui.screens
 
-import android.content.Intent
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
@@ -56,6 +55,7 @@ import app.pulselink.android.ui.components.SectionLabel
 import app.pulselink.android.ui.components.StatusPill
 import app.pulselink.android.ui.theme.monoTextStyle
 import app.pulselink.android.ui.theme.pulseColors
+import app.pulselink.android.util.FileOpener
 
 @Composable
 fun FilesScreen(
@@ -227,20 +227,21 @@ fun FilesScreen(
                 }
             }
             items(historyTransfers, key = { it.transferId }) { item ->
-                val canOpen = item.status == MobileTransferStatus.COMPLETED && item.localUri != null
+                val canOpen = item.status == MobileTransferStatus.COMPLETED &&
+                    (item.localUri != null || !item.savedLocation.isNullOrBlank())
                 TransferRowCard(
                     item = item,
                     onCancel = null,
                     onOpen = if (canOpen) {
                         {
-                            val uri = item.localUri ?: return@TransferRowCard
-                            val openIntent = Intent(Intent.ACTION_VIEW).apply {
-                                setDataAndType(uri, item.mimeType)
-                                addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)
-                            }
-                            runCatching {
-                                context.startActivity(openIntent)
-                            }.onFailure {
+                            val opened = FileOpener.openTransferredFile(
+                                context = context,
+                                uri = item.localUri,
+                                fileName = item.fileName,
+                                hintedMime = item.mimeType,
+                                savedLocation = item.savedLocation,
+                            )
+                            if (!opened) {
                                 onShowMessage(context.getString(R.string.files_cannot_open))
                             }
                         }

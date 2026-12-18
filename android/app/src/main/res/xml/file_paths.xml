@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<paths xmlns:android="http://schemas.android.com/apk/res/android">
+    <external-files-path
+        name="seam_external_downloads"
+        path="Download/" />
+    <files-path
+        name="seam_internal_downloads"
+        path="Seam/" />
+    <external-path
+        name="seam_external_storage"
+        path="." />
+    <cache-path
+        name="seam_cache"
+        path="." />
+</paths>

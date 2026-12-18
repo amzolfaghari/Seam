@@ -21,6 +21,7 @@ import app.pulselink.android.data.FileOfferPayload
 import app.pulselink.android.data.FileProgressPayload
 import app.pulselink.android.data.FileUploadInitPayload
 import app.pulselink.android.network.PulseLinkEngine
+import app.pulselink.android.util.FileOpener
 import app.pulselink.android.util.withAppLocale
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.CoroutineScope
@@ -559,7 +560,7 @@ class FileTransferManager(
             }
             return object : DownloadDestination {
                 override val mediaUri: Uri? = null
-                override val viewUri: Uri? = runCatching { Uri.fromFile(outFile) }.getOrNull()
+                override val viewUri: Uri? = FileOpener.toProviderUri(context, outFile)
                 override fun openOutputStream() = FileOutputStream(outFile)
             }
         }
@@ -710,10 +711,9 @@ class FileTransferManager(
             .setSilent(true)
 
         if (success && viewUri != null) {
-            val viewIntent = Intent(Intent.ACTION_VIEW).apply {
-                setDataAndType(viewUri, mimeType)
-                addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION or Intent.FLAG_ACTIVITY_NEW_TASK)
-            }
+            val readableUri = FileOpener.ensureReadableContentUri(context, viewUri, fileName) ?: viewUri
+            val resolvedMime = FileOpener.resolveMimeType(context, readableUri, fileName, mimeType)
+            val viewIntent = FileOpener.buildViewIntent(readableUri, resolvedMime, fromNonActivity = true)
             val pi = PendingIntent.getActivity(
                 context,
                 notificationIdFor(transferId) + 30_000,
