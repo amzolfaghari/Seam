@@ -96,10 +96,6 @@ jobs:
           distribution: "temurin"
           java-version: "17"
           cache: "gradle"
-
-      - name: Setup Android SDK
-        uses: android-actions/setup-android@v3
-
       - name: Decode optional Android release keystore
         id: keystore
         env:
