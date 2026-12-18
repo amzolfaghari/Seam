@@ -313,7 +313,8 @@ Contributions are welcome! Whether it's a bug report, feature suggestion, transl
 2. Fork the repository, create a feature branch, and run the Desktop/Android checks before opening a PR.
 
 ---
-
+### Acknowledgments
+Developed with AI-assisted coding and architecture support from **Google Gemini** and **Google Antigravity**.
 ## License
 
 Seam is open-source software licensed under the [MIT License](./LICENSE).
