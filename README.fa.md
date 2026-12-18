@@ -396,10 +396,6 @@ cd android
 ---
 
 <a id="license"></a>
-### قدردانی
-توسعه، رفع اشکال و مستندسازی این پروژه با همراهی **Google Gemini** و**Google Antigravity** انجام شده است.
-##
----
 مجوز انتشار
 
 نرم‌افزار Seam تحت مجوز متن‌باز [MIT License](./LICENSE) منتشر شده است.
