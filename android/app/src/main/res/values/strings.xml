@@ -1,0 +1,254 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- App Identity & System Channels -->
+    <string name="app_name">Seam</string>
+    <string name="app_version_label">Seam v%1$s</string>
+    <string name="tile_send_clipboard">Send Clipboard</string>
+    <string name="share_copy_to_pc">Copy to PC</string>
+    <string name="share_send_to_pc">Send to PC</string>
+
+    <string name="notif_channel_name">Seam Connection</string>
+    <string name="notif_channel_desc">Keeps your phone connected to Seam Desktop</string>
+    <string name="notif_files_channel_name">Seam File Transfers</string>
+    <string name="notif_files_channel_desc">Progress and completed file transfers with your PC</string>
+
+    <!-- Navigation Tabs -->
+    <string name="tab_home">Home</string>
+    <string name="tab_pair">Pair</string>
+    <string name="tab_files">Files</string>
+    <string name="tab_settings">Settings</string>
+
+    <!-- Connection States & Transports -->
+    <string name="status_connected">Connected</string>
+    <string name="status_connecting">Connecting…</string>
+    <string name="status_disconnected">Disconnected</string>
+    <string name="status_idle">Idle</string>
+    <string name="transport_auto">Auto</string>
+    <string name="transport_wifi">Wi-Fi</string>
+    <string name="transport_usb">USB</string>
+    <string name="transport_bluetooth">Bluetooth</string>
+    <string name="mode_short">Mode: %1$s</string>
+
+    <!-- Top Bar & Snackbars -->
+    <string name="snackbar_bt_files_unsupported">File transfer is not available over Bluetooth. Switch to Wi-Fi or USB in Pair.</string>
+    <string name="snackbar_connect_before_files">Connect to your PC before sending files</string>
+    <string name="snackbar_sending_files">Sending %1$d file(s) to PC…</string>
+
+    <!-- Home Screen -->
+    <string name="home_no_pc_paired">No PC Paired</string>
+    <string name="home_default_pc_name">Seam Desktop</string>
+    <string name="home_scan_qr_hint">Scan the QR code in Seam Desktop to link this phone.</string>
+    <string name="home_via_transport">via %1$s</string>
+    <string name="home_pair_now">Pair Now</string>
+    <string name="home_disconnect">Disconnect</string>
+    <string name="home_connect">Connect</string>
+    <string name="home_quick_actions">Quick Actions</string>
+    <string name="home_send_clipboard">Send Clipboard</string>
+    <string name="home_send_clipboard_sub">Copy phone text to PC</string>
+    <string name="home_scan_qr">Scan QR</string>
+    <string name="home_scan_qr_sub">Pair a desktop fast</string>
+    <string name="home_open_files">Send Files</string>
+    <string name="home_open_files_sub">Open Files workspace</string>
+    <string name="home_live_telemetry">Sync Status</string>
+    <string name="home_battery">Battery</string>
+    <string name="home_charging_suffix">%1$d%% · Charging</string>
+    <string name="home_notifs_synced">Notifications Synced</string>
+    <string name="home_replies_handled">Replies Sent</string>
+    <string name="home_latency">Response Time</string>
+    <string name="home_latency_ms">%1$d ms</string>
+    <string name="home_event_log">Connection Activity</string>
+    <string name="home_clear">Clear</string>
+    <string name="home_no_events">No activity recorded yet.</string>
+    <string name="home_usb_cable_tunnel">USB Cable</string>
+    <string name="home_bluetooth_paired">Bluetooth Paired</string>
+
+    <!-- Toast / Activity Messages -->
+    <string name="toast_clipboard_sent">Clipboard sent to PC</string>
+    <string name="toast_clipboard_empty">Clipboard is empty</string>
+    <string name="toast_connect_first">Connect to your PC first</string>
+    <string name="toast_copied_to_pc">Copied to PC clipboard</string>
+    <string name="toast_not_connected">Seam: Not connected to PC</string>
+    <string name="toast_sending_single_file">Sending file to PC…</string>
+    <string name="toast_sending_multi_files">Sending %1$d files to PC…</string>
+    <string name="toast_no_file_received">No file received</string>
+    <string name="toast_failed_send_clipboard">Failed: %1$s</string>
+
+    <!-- Persistent Sync Notification -->
+    <string name="service_notif_connected_title">Connected to %1$s</string>
+    <string name="service_notif_connected_text">Linked over %1$s · Notifications, calls, and clipboard active</string>
+    <string name="service_notif_connecting_title">Connecting to %1$s…</string>
+    <string name="service_notif_connecting_text">Trying %1$s</string>
+    <string name="service_notif_disconnected_title">Seam ready</string>
+    <string name="service_notif_disconnected_text">Waiting for your PC</string>
+    <string name="service_notif_default_pc">your PC</string>
+    <string name="service_action_send_clipboard">Send Clipboard</string>
+    <string name="service_action_disconnect">Disconnect</string>
+
+    <!-- Files Screen -->
+    <string name="files_send_card_title">Send Files to PC</string>
+    <string name="files_send_card_desc">Pick photos, documents, videos, or archives to transfer directly to your computer.</string>
+    <string name="files_pick_button">Choose Files</string>
+    <string name="files_bt_banner_title">Switch to Wi-Fi or USB for files</string>
+    <string name="files_bt_banner_desc">Bluetooth does not support high-speed file transfers. Switch your connection mode in the Pair tab.</string>
+    <string name="files_bt_switch_mode">Go to Pair</string>
+    <string name="files_active_transfers">Active Transfers</string>
+    <string name="files_history">Recent Transfers</string>
+    <string name="files_clear_history">Clear Completed</string>
+    <string name="files_empty_title">No File Transfers Yet</string>
+    <string name="files_empty_desc">Files you send or receive from your PC will appear here with live progress.</string>
+    <string name="files_dir_upload">To PC</string>
+    <string name="files_dir_download">From PC</string>
+    <string name="files_status_queued">Queued</string>
+    <string name="files_status_transferring">Transferring</string>
+    <string name="files_status_completed">Completed</string>
+    <string name="files_status_failed">Failed</string>
+    <string name="files_status_cancelled">Cancelled</string>
+    <string name="files_action_cancel">Cancel</string>
+    <string name="files_action_open">Open</string>
+    <string name="files_cannot_open">Could not find a viewer for this file</string>
+    <string name="files_notif_receiving">Receiving %1$s</string>
+    <string name="files_notif_sending">Sending %1$s</string>
+    <string name="files_notif_received">Received %1$s</string>
+    <string name="files_notif_sent">Sent %1$s</string>
+    <string name="files_notif_saved_downloads">Saved to Downloads/Seam</string>
+    <string name="files_notif_failed">Failed: %1$s</string>
+    <string name="files_err_cancelled">Cancelled</string>
+    <string name="files_err_failed">Transfer failed</string>
+    <string name="files_err_not_connected">Not connected to PC</string>
+    <string name="files_err_bt_unsupported">File transfer is not supported over Bluetooth. Switch to Wi-Fi or USB.</string>
+
+    <!-- Pair Screen -->
+    <string name="pair_mode_title">Connection Mode</string>
+    <string name="pair_mode_desc">Choose how this phone links with Seam Desktop. Auto picks USB when plugged in, then Wi-Fi, then Bluetooth.</string>
+    <string name="pair_usb_title">USB Cable Connection</string>
+    <string name="pair_usb_desc">Connect over a USB cable without Wi-Fi. Plug in your phone and turn on USB debugging on your desktop.</string>
+    <string name="pair_usb_connect_now">Connect via USB</string>
+    <string name="pair_usb_pair_first">Scan QR code or enter token below before connecting over USB</string>
+    <string name="pair_bt_title">Bluetooth Pairing</string>
+    <string name="pair_bt_desc">Sync notifications, calls, and messages wirelessly without a Wi-Fi router. File transfer requires Wi-Fi or USB.</string>
+    <string name="pair_bt_saved_label">Saved PC: %1$s (%2$s)</string>
+    <string name="pair_bt_permission_needed">Allow Bluetooth access to pick a paired PC.</string>
+    <string name="pair_bt_grant_permission">Allow Bluetooth</string>
+    <string name="pair_bt_refresh">Refresh Devices</string>
+    <string name="pair_bt_empty">No paired Bluetooth devices found. Pair your PC in Android Bluetooth settings first.</string>
+    <string name="pair_bt_selected">Selected</string>
+    <string name="pair_bt_select">Select</string>
+    <string name="pair_bt_unknown_device">Bluetooth Device</string>
+    <string name="pair_qr_title">Scan Desktop QR Code</string>
+    <string name="pair_qr_hint">Point camera at Seam Desktop QR</string>
+    <string name="pair_qr_paired_banner">Paired with %1$s</string>
+    <string name="pair_qr_grant_camera">Allow Camera to Scan QR</string>
+    <string name="pair_qr_camera_needed">Camera permission is needed to scan the desktop QR code.</string>
+    <string name="pair_qr_start_scanner">Open QR Scanner</string>
+    <string name="pair_qr_close_scanner">Close Scanner</string>
+    <string name="pair_qr_scan_desc">Open Pairing &amp; Connection on Seam Desktop to reveal the QR code.</string>
+    <string name="pair_qr_invalid">Invalid Seam QR code</string>
+    <string name="pair_discovery_title">Nearby Desktops</string>
+    <string name="pair_discovery_searching">Searching…</string>
+    <string name="pair_discovery_scan">Scan Network</string>
+    <string name="pair_discovery_scanning_empty">Looking for Seam Desktop on your local Wi-Fi…</string>
+    <string name="pair_discovery_idle_empty">Tap Scan Network to find Seam Desktop on Wi-Fi.</string>
+    <string name="pair_discovery_prefill">Use</string>
+    <string name="pair_manual_title">Manual Connection</string>
+    <string name="pair_manual_pc_name">Desktop Name</string>
+    <string name="pair_manual_pc_name_placeholder">My PC</string>
+    <string name="pair_manual_host">Host IP</string>
+    <string name="pair_manual_host_placeholder">192.168.1.42</string>
+    <string name="pair_manual_port">Port</string>
+    <string name="pair_manual_token">Pairing Token</string>
+    <string name="pair_manual_token_placeholder">Paste token from desktop</string>
+    <string name="pair_manual_save_connect">Save &amp; Connect</string>
+    <string name="pair_manual_missing_host_token">Enter a valid host IP (or Bluetooth address) and token.</string>
+    <string name="pair_manual_missing_port">Port must be between 1 and 65535.</string>
+    <string name="pair_toast_saved_connecting">Saved. Connecting…</string>
+    <string name="pair_toast_paired_with">Paired with %1$s</string>
+    <string name="pair_toast_bt_selected">Selected %1$s</string>
+
+    <!-- Permissions & Onboarding -->
+    <string name="perm_onboarding_title">Finish Setup</string>
+    <string name="perm_onboarding_subtitle">Grant permissions so Seam can mirror notifications, handle calls and messages, and stay connected.</string>
+    <string name="perm_onboarding_continue">Continue to Seam</string>
+    <string name="perm_onboarding_enable_notif_hint">Enable Notification Access above to continue, or skip for now.</string>
+    <string name="perm_onboarding_skip">Skip for now</string>
+    <string name="perm_manage_title">Permissions</string>
+    <string name="perm_manage_back">Back</string>
+    <string name="perm_manage_subtitle">Manage system access for notifications, phone calls, messages, nearby devices, and background sync.</string>
+    <string name="perm_badge_granted">Granted</string>
+    <string name="perm_badge_required">Required</string>
+    <string name="perm_badge_recommended">Recommended</string>
+    <string name="perm_badge_optional">Optional</string>
+    <string name="perm_action_enable">Enable</string>
+    <string name="perm_action_allow">Allow</string>
+    <string name="perm_section_core">Core Access</string>
+    <string name="perm_notif_access_title">Notification Access</string>
+    <string name="perm_notif_access_desc">Lets Seam mirror incoming alerts to your PC and send quick replies.</string>
+    <string name="perm_post_notifs_title">Status Notifications</string>
+    <string name="perm_post_notifs_desc">Allows the persistent connection indicator to keep background sync reliable.</string>
+    <string name="perm_battery_title">Unrestricted Battery</string>
+    <string name="perm_battery_desc">Prevents Android from pausing background sync when the screen is off.</string>
+    <string name="perm_camera_title">Camera Access</string>
+    <string name="perm_camera_desc">Used only when scanning the desktop QR code.</string>
+    <string name="perm_bluetooth_title">Bluetooth Access</string>
+    <string name="perm_bluetooth_desc">Required to connect wirelessly over Bluetooth when Wi-Fi is unavailable.</string>
+    <string name="perm_section_calls_sms">Calls, Contacts &amp; SMS</string>
+    <string name="perm_calls_title">Phone &amp; Call Controls</string>
+    <string name="perm_calls_desc">Required to display active callers and answer, reject, silence, or dial calls from your PC.</string>
+    <string name="perm_call_log_title">Call History</string>
+    <string name="perm_call_log_desc">Required to show recent calls and caller numbers on Seam Desktop.</string>
+    <string name="perm_contacts_title">Contacts</string>
+    <string name="perm_contacts_desc">Displays caller names and lets you browse contacts on your desktop.</string>
+    <string name="perm_sms_title">SMS &amp; Messaging</string>
+    <string name="perm_sms_desc">Syncs conversations and lets you send text messages from Seam Desktop.</string>
+
+    <!-- Settings Screen -->
+    <string name="settings_appearance_section">Appearance &amp; Language</string>
+    <string name="settings_theme_label">Theme</string>
+    <string name="settings_theme_dark">Dark</string>
+    <string name="settings_theme_light">Light</string>
+    <string name="settings_theme_system">System</string>
+    <string name="settings_language_label">Language</string>
+    <string name="settings_language_en">English</string>
+    <string name="settings_language_fa">فارسی</string>
+
+    <string name="settings_permissions_section">Permissions</string>
+    <string name="settings_permissions_title">App Permissions</string>
+    <string name="settings_permissions_count">%1$d/%2$d Granted</string>
+    <string name="settings_permissions_desc">Review notification listener, calls, SMS, Bluetooth, camera, and battery access.</string>
+    <string name="settings_permissions_manage">Manage</string>
+
+    <string name="settings_identity_section">Device Identity</string>
+    <string name="settings_device_name">Android Device Name</string>
+    <string name="settings_save">Save</string>
+    <string name="settings_device_id">Device ID</string>
+    <string name="settings_device_name_saved">Device name updated</string>
+
+    <string name="settings_sync_section">Sync &amp; Connectivity</string>
+    <string name="settings_auto_reconnect">Auto-Reconnect</string>
+    <string name="settings_auto_reconnect_desc">Automatically reconnect when your desktop is reachable</string>
+    <string name="settings_notif_sync">Notification Mirroring</string>
+    <string name="settings_notif_sync_desc">Forward phone notifications to your PC</string>
+    <string name="settings_exclude_sys">Exclude System Apps</string>
+    <string name="settings_exclude_sys_desc">Skip Android system background alerts</string>
+    <string name="settings_app_filter">App Filter</string>
+    <string name="settings_app_filter_none">All user apps allowed</string>
+    <string name="settings_app_filter_count">%1$d apps muted</string>
+    <string name="settings_choose_apps">Choose Apps</string>
+    <string name="settings_clipboard_sync">Receive PC Clipboard</string>
+    <string name="settings_clipboard_sync_desc">Update phone clipboard when copying from PC</string>
+
+    <string name="settings_qs_section">Quick Settings Tile</string>
+    <string name="settings_qs_desc">Add the “Send Clipboard” tile to your Android Quick Settings shade to share copied text to your PC in one tap.</string>
+    <string name="settings_pairing_section">Pairing</string>
+    <string name="settings_paired_to">Paired to %1$s (%2$s)</string>
+    <string name="settings_no_pc_paired">No desktop currently paired</string>
+    <string name="settings_unpair_btn">Unpair &amp; Clear Saved PC</string>
+    <string name="settings_unpair_dialog_title">Unpair Desktop?</string>
+    <string name="settings_unpair_dialog_body">This disconnects Seam and forgets the saved host, port, token, and Bluetooth pairing.</string>
+    <string name="settings_unpair_confirm">Unpair</string>
+    <string name="settings_cancel">Cancel</string>
+    <string name="settings_unpaired_toast">Desktop unpaired</string>
+
+    <string name="settings_filter_sheet_title">Notification App Filter</string>
+    <string name="settings_filter_sheet_desc">Switch off apps you don\'t want mirrored to your PC.</string>
+    <string name="settings_filter_loading">Loading installed apps…</string>
+</resources>

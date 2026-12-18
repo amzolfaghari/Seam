@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="24dp"
+    android:height="24dp"
+    android:viewportWidth="100"
+    android:viewportHeight="100">
+    <!-- Monochrome Seam emblem for Android status bar & Quick Settings tile -->
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M26,20 H64 V32 H32 V52 H64 V64 H20 V26 Z" />
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M36,36 H80 V74 L74,80 H36 V68 H68 V48 H36 Z" />
+</vector>

@@ -1,0 +1,38 @@
+# Node & Frontend
+node_modules/
+dist/
+desktop/dist/
+desktop/node_modules/
+*.tsbuildinfo
+
+# Rust & Tauri
+desktop/src-tauri/target/
+desktop/src-tauri/gen/
+
+# Android & Gradle
+android/.gradle/
+android/build/
+android/app/build/
+android/local.properties
+*.apk
+*.aab
+*.ap_
+*.dex
+*.jks
+*.keystore
+!android/gradle/wrapper/gradle-wrapper.jar
+
+# IDE & Editors
+.idea/
+*.iml
+.vscode/
+.fleet/
+
+# OS & Temp
+.DS_Store
+Thumbs.db
+.directory
+*.log
+*.swp
+*.swo
+*~

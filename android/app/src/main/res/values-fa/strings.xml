@@ -1,0 +1,254 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- App Identity & System Channels -->
+    <string name="app_name">Seam</string>
+    <string name="app_version_label">Seam نسخه %1$s</string>
+    <string name="tile_send_clipboard">ارسال کلیپ‌بورد</string>
+    <string name="share_copy_to_pc">کپی در رایانه</string>
+    <string name="share_send_to_pc">ارسال به رایانه</string>
+
+    <string name="notif_channel_name">اتصال Seam</string>
+    <string name="notif_channel_desc">اتصال گوشی به نسخه دسکتاپ Seam را پایدار نگه می‌دارد</string>
+    <string name="notif_files_channel_name">انتقال فایل Seam</string>
+    <string name="notif_files_channel_desc">وضعیت پیشرفت و فایل‌های ارسال‌شده یا دریافت‌شده</string>
+
+    <!-- Navigation Tabs -->
+    <string name="tab_home">خانه</string>
+    <string name="tab_pair">اتصال</string>
+    <string name="tab_files">فایل‌ها</string>
+    <string name="tab_settings">تنظیمات</string>
+
+    <!-- Connection States & Transports -->
+    <string name="status_connected">متصل</string>
+    <string name="status_connecting">در حال اتصال…</string>
+    <string name="status_disconnected">قطع شده</string>
+    <string name="status_idle">آماده</string>
+    <string name="transport_auto">خودکار</string>
+    <string name="transport_wifi">وای‌فای</string>
+    <string name="transport_usb">کابل USB</string>
+    <string name="transport_bluetooth">بلوتوث</string>
+    <string name="mode_short">حالت: %1$s</string>
+
+    <!-- Top Bar & Snackbars -->
+    <string name="snackbar_bt_files_unsupported">انتقال فایل از طریق بلوتوث ممکن نیست. در بخش اتصال حالت وای‌فای یا USB را انتخاب کنید.</string>
+    <string name="snackbar_connect_before_files">پیش از ارسال فایل، به رایانه متصل شوید</string>
+    <string name="snackbar_sending_files">در حال ارسال %1$d فایل به رایانه…</string>
+
+    <!-- Home Screen -->
+    <string name="home_no_pc_paired">رایانه‌ای جفت نشده</string>
+    <string name="home_default_pc_name">دسکتاپ Seam</string>
+    <string name="home_scan_qr_hint">برای اتصال، کد QR را در برنامه دسکتاپ Seam اسکن کنید.</string>
+    <string name="home_via_transport">از طریق %1$s</string>
+    <string name="home_pair_now">جفت‌سازی</string>
+    <string name="home_disconnect">قطع اتصال</string>
+    <string name="home_connect">اتصال</string>
+    <string name="home_quick_actions">دسترسی سریع</string>
+    <string name="home_send_clipboard">ارسال کلیپ‌بورد</string>
+    <string name="home_send_clipboard_sub">ارسال متن کپی‌شده به رایانه</string>
+    <string name="home_scan_qr">اسکن QR</string>
+    <string name="home_scan_qr_sub">جفت‌سازی سریع با رایانه</string>
+    <string name="home_open_files">ارسال فایل</string>
+    <string name="home_open_files_sub">باز کردن بخش فایل‌ها</string>
+    <string name="home_live_telemetry">وضعیت همگام‌سازی</string>
+    <string name="home_battery">باتری</string>
+    <string name="home_charging_suffix">%1$d%% · در حال شارژ</string>
+    <string name="home_notifs_synced">اعلان‌های همگام‌شده</string>
+    <string name="home_replies_handled">پاسخ‌های ارسالی</string>
+    <string name="home_latency">زمان پاسخ</string>
+    <string name="home_latency_ms">%1$d ms</string>
+    <string name="home_event_log">گزارش اتصال</string>
+    <string name="home_clear">پاک کردن</string>
+    <string name="home_no_events">هنوز رویدادی ثبت نشده است.</string>
+    <string name="home_usb_cable_tunnel">کابل USB</string>
+    <string name="home_bluetooth_paired">متصل با بلوتوث</string>
+
+    <!-- Toast / Activity Messages -->
+    <string name="toast_clipboard_sent">کلیپ‌بورد به رایانه ارسال شد</string>
+    <string name="toast_clipboard_empty">کلیپ‌بورد خالی است</string>
+    <string name="toast_connect_first">ابتدا به رایانه متصل شوید</string>
+    <string name="toast_copied_to_pc">در کلیپ‌بورد رایانه کپی شد</string>
+    <string name="toast_not_connected">Seam: به رایانه متصل نیستید</string>
+    <string name="toast_sending_single_file">در حال ارسال فایل به رایانه…</string>
+    <string name="toast_sending_multi_files">در حال ارسال %1$d فایل به رایانه…</string>
+    <string name="toast_no_file_received">فایلی دریافت نشد</string>
+    <string name="toast_failed_send_clipboard">خطا: %1$s</string>
+
+    <!-- Persistent Sync Notification -->
+    <string name="service_notif_connected_title">متصل به %1$s</string>
+    <string name="service_notif_connected_text">از طریق %1$s · اعلان‌ها، تماس‌ها و کلیپ‌بورد فعال است</string>
+    <string name="service_notif_connecting_title">در حال اتصال به %1$s…</string>
+    <string name="service_notif_connecting_text">در حال تلاش با %1$s</string>
+    <string name="service_notif_disconnected_title">Seam آماده است</string>
+    <string name="service_notif_disconnected_text">در انتظار اتصال به رایانه</string>
+    <string name="service_notif_default_pc">رایانه شما</string>
+    <string name="service_action_send_clipboard">ارسال کلیپ‌بورد</string>
+    <string name="service_action_disconnect">قطع اتصال</string>
+
+    <!-- Files Screen -->
+    <string name="files_send_card_title">ارسال فایل به رایانه</string>
+    <string name="files_send_card_desc">عکس، سند، ویدیو یا فایل فشرده را انتخاب کنید تا مستقیماً به رایانه ارسال شود.</string>
+    <string name="files_pick_button">انتخاب فایل‌ها</string>
+    <string name="files_bt_banner_title">برای انتقال فایل از وای‌فای یا USB استفاده کنید</string>
+    <string name="files_bt_banner_desc">بلوتوث از انتقال پرسرعت فایل پشتیبانی نمی‌کند. حالت اتصال را در تب اتصال تغییر دهید.</string>
+    <string name="files_bt_switch_mode">رفتن به بخش اتصال</string>
+    <string name="files_active_transfers">انتقال‌های فعال</string>
+    <string name="files_history">انتقال‌های اخیر</string>
+    <string name="files_clear_history">پاک کردن تکمیل‌شده‌ها</string>
+    <string name="files_empty_title">هنوز فایلی منتقل نشده است</string>
+    <string name="files_empty_desc">فایل‌هایی که به رایانه ارسال یا از آن دریافت می‌کنید با پیشرفت لحظه‌ای اینجا نمایش داده می‌شوند.</string>
+    <string name="files_dir_upload">به رایانه</string>
+    <string name="files_dir_download">از رایانه</string>
+    <string name="files_status_queued">در صف</string>
+    <string name="files_status_transferring">در حال انتقال</string>
+    <string name="files_status_completed">تکمیل شد</string>
+    <string name="files_status_failed">ناموفق</string>
+    <string name="files_status_cancelled">لغو شد</string>
+    <string name="files_action_cancel">لغو</string>
+    <string name="files_action_open">باز کردن</string>
+    <string name="files_cannot_open">برنامه‌ای برای باز کردن این فایل یافت نشد</string>
+    <string name="files_notif_receiving">در حال دریافت %1$s</string>
+    <string name="files_notif_sending">در حال ارسال %1$s</string>
+    <string name="files_notif_received">%1$s دریافت شد</string>
+    <string name="files_notif_sent">%1$s ارسال شد</string>
+    <string name="files_notif_saved_downloads">در پوشه Downloads/Seam ذخیره شد</string>
+    <string name="files_notif_failed">خطا: %1$s</string>
+    <string name="files_err_cancelled">لغو شد</string>
+    <string name="files_err_failed">انتقال ناموفق بود</string>
+    <string name="files_err_not_connected">به رایانه متصل نیستید</string>
+    <string name="files_err_bt_unsupported">انتقال فایل با بلوتوث پشتیبانی نمی‌شود. به وای‌فای یا USB تغییر دهید.</string>
+
+    <!-- Pair Screen -->
+    <string name="pair_mode_title">حالت اتصال</string>
+    <string name="pair_mode_desc">روش اتصال گوشی به دسکتاپ Seam را انتخاب کنید. حالت خودکار ابتدا کابل USB، سپس وای‌فای و در نهایت بلوتوث را امتحان می‌کند.</string>
+    <string name="pair_usb_title">اتصال با کابل USB</string>
+    <string name="pair_usb_desc">اتصال بدون نیاز به وای‌فای از طریق کابل USB. گوشی را وصل کرده و USB Debugging را در رایانه فعال کنید.</string>
+    <string name="pair_usb_connect_now">اتصال با USB</string>
+    <string name="pair_usb_pair_first">پیش از اتصال با USB، ابتدا کد QR را اسکن کنید یا توکن را وارد نمایید</string>
+    <string name="pair_bt_title">اتصال بلوتوث</string>
+    <string name="pair_bt_desc">همگام‌سازی اعلان‌ها، تماس‌ها و پیامک‌ها بدون مودم وای‌فای. برای انتقال فایل به وای‌فای یا USB نیاز است.</string>
+    <string name="pair_bt_saved_label">رایانه ذخیره‌شده: %1$s (%2$s)</string>
+    <string name="pair_bt_permission_needed">برای انتخاب رایانه جفت‌شده، دسترسی بلوتوث را فعال کنید.</string>
+    <string name="pair_bt_grant_permission">اجازه بلوتوث</string>
+    <string name="pair_bt_refresh">بروزرسانی دستگاه‌ها</string>
+    <string name="pair_bt_empty">دستگاه بلوتوث جفت‌شده‌ای یافت نشد. ابتدا رایانه را در تنظیمات بلوتوث گوشی جفت کنید.</string>
+    <string name="pair_bt_selected">انتخاب شده</string>
+    <string name="pair_bt_select">انتخاب</string>
+    <string name="pair_bt_unknown_device">دستگاه بلوتوث</string>
+    <string name="pair_qr_title">اسکن کد QR دسکتاپ</string>
+    <string name="pair_qr_hint">دوربین را روبه‌روی کد QR برنامه دسکتاپ بگیرید</string>
+    <string name="pair_qr_paired_banner">با %1$s جفت شد</string>
+    <string name="pair_qr_grant_camera">اجازه دوربین برای اسکن QR</string>
+    <string name="pair_qr_camera_needed">برای اسکن کد QR دسکتاپ، دسترسی به دوربین لازم است.</string>
+    <string name="pair_qr_start_scanner">باز کردن اسکنر QR</string>
+    <string name="pair_qr_close_scanner">بستن اسکنر</string>
+    <string name="pair_qr_scan_desc">در برنامه دسکتاپ Seam بخش جفت‌سازی و اتصال را باز کنید تا کد QR نمایش داده شود.</string>
+    <string name="pair_qr_invalid">کد QR معتبر نیست</string>
+    <string name="pair_discovery_title">رایانه‌های در دسترس</string>
+    <string name="pair_discovery_searching">در حال جستجو…</string>
+    <string name="pair_discovery_scan">جستجو در شبکه</string>
+    <string name="pair_discovery_scanning_empty">در حال جستجوی دسکتاپ Seam در شبکه وای‌فای…</string>
+    <string name="pair_discovery_idle_empty">برای یافتن دسکتاپ در وای‌فای، روی جستجو در شبکه بزنید.</string>
+    <string name="pair_discovery_prefill">انتخاب</string>
+    <string name="pair_manual_title">اتصال دستی</string>
+    <string name="pair_manual_pc_name">نام رایانه</string>
+    <string name="pair_manual_pc_name_placeholder">رایانه من</string>
+    <string name="pair_manual_host">آدرس IP میزبان</string>
+    <string name="pair_manual_host_placeholder">192.168.1.42</string>
+    <string name="pair_manual_port">پورت</string>
+    <string name="pair_manual_token">توکن جفت‌سازی</string>
+    <string name="pair_manual_token_placeholder">توکن را از برنامه دسکتاپ جای‌گذاری کنید</string>
+    <string name="pair_manual_save_connect">ذخیره و اتصال</string>
+    <string name="pair_manual_missing_host_token">یک آدرس IP (یا بلوتوث) معتبر و توکن وارد کنید.</string>
+    <string name="pair_manual_missing_port">شماره پورت باید بین ۱ تا ۶۵۵۳۵ باشد.</string>
+    <string name="pair_toast_saved_connecting">ذخیره شد. در حال اتصال…</string>
+    <string name="pair_toast_paired_with">با %1$s جفت شد</string>
+    <string name="pair_toast_bt_selected">%1$s انتخاب شد</string>
+
+    <!-- Permissions & Onboarding -->
+    <string name="perm_onboarding_title">تکمیل راه‌اندازی</string>
+    <string name="perm_onboarding_subtitle">دسترسی‌های لازم را بدهید تا Seam اعلان‌ها، تماس‌ها و پیامک‌ها را همگام‌سازی کرده و اتصال را پایدار نگه دارد.</string>
+    <string name="perm_onboarding_continue">ورود به Seam</string>
+    <string name="perm_onboarding_enable_notif_hint">برای ادامه، دسترسی اعلان‌ها را فعال کنید یا فعلاً رد شوید.</string>
+    <string name="perm_onboarding_skip">فعلاً رد شو</string>
+    <string name="perm_manage_title">دسترسی‌ها</string>
+    <string name="perm_manage_back">بازگشت</string>
+    <string name="perm_manage_subtitle">مدیریت دسترسی‌های سیستم برای اعلان‌ها، تماس‌ها، پیامک‌ها، دستگاه‌های نزدیک و همگام‌سازی در پس‌زمینه.</string>
+    <string name="perm_badge_granted">فعال</string>
+    <string name="perm_badge_required">ضروری</string>
+    <string name="perm_badge_recommended">پیشنهادی</string>
+    <string name="perm_badge_optional">اختیاری</string>
+    <string name="perm_action_enable">فعال‌سازی</string>
+    <string name="perm_action_allow">اجازه دادن</string>
+    <string name="perm_section_core">دسترسی‌های اصلی</string>
+    <string name="perm_notif_access_title">دسترسی به اعلان‌ها</string>
+    <string name="perm_notif_access_desc">به Seam اجازه می‌دهد اعلان‌های گوشی را در رایانه نمایش داده و پاسخ سریع ارسال کند.</string>
+    <string name="perm_post_notifs_title">نمایش اعلان وضعیت</string>
+    <string name="perm_post_notifs_desc">نمایش نشانگر اتصال پایدار برای جلوگیری از قطع همگام‌سازی در پس‌زمینه.</string>
+    <string name="perm_battery_title">مصرف باتری نامحدود</string>
+    <string name="perm_battery_desc">جلوگیری از توقف همگام‌سازی پس‌زمینه توسط اندروید هنگام خاموش بودن صفحه.</string>
+    <string name="perm_camera_title">دسترسی دوربین</string>
+    <string name="perm_camera_desc">فقط هنگام اسکن کد QR دسکتاپ استفاده می‌شود.</string>
+    <string name="perm_bluetooth_title">دسترسی بلوتوث</string>
+    <string name="perm_bluetooth_desc">برای اتصال بی‌سیم از طریق بلوتوث هنگام نبود وای‌فای لازم است.</string>
+    <string name="perm_section_calls_sms">تماس‌ها، مخاطبین و پیامک</string>
+    <string name="perm_calls_title">تلفن و کنترل تماس</string>
+    <string name="perm_calls_desc">برای نمایش تماس‌گیرنده و پاسخ دادن، رد کردن، بی‌صدا کردن یا شماره‌گیری از رایانه لازم است.</string>
+    <string name="perm_call_log_title">تاریخچه تماس</string>
+    <string name="perm_call_log_desc">برای نمایش تماس‌های اخیر و شماره تماس‌گیرنده در دسکتاپ Seam لازم است.</string>
+    <string name="perm_contacts_title">مخاطبین</string>
+    <string name="perm_contacts_desc">نام تماس‌گیرندگان را نمایش داده و مرور مخاطبین را در رایانه ممکن می‌کند.</string>
+    <string name="perm_sms_title">پیامک‌ها</string>
+    <string name="perm_sms_desc">گفتگوها را همگام کرده و ارسال پیامک از دسکتاپ Seam را فعال می‌کند.</string>
+
+    <!-- Settings Screen -->
+    <string name="settings_appearance_section">ظاهر و زبان</string>
+    <string name="settings_theme_label">پوسته</string>
+    <string name="settings_theme_dark">تیره</string>
+    <string name="settings_theme_light">روشن</string>
+    <string name="settings_theme_system">سیستم</string>
+    <string name="settings_language_label">زبان برنامه</string>
+    <string name="settings_language_en">English</string>
+    <string name="settings_language_fa">فارسی</string>
+
+    <string name="settings_permissions_section">دسترسی‌ها</string>
+    <string name="settings_permissions_title">دسترسی‌های برنامه</string>
+    <string name="settings_permissions_count">%1$d از %2$d فعال</string>
+    <string name="settings_permissions_desc">بررسی دسترسی اعلان‌ها، تماس‌ها، پیامک، بلوتوث، دوربین و بهینه‌سازی باتری.</string>
+    <string name="settings_permissions_manage">مدیریت</string>
+
+    <string name="settings_identity_section">هویت دستگاه</string>
+    <string name="settings_device_name">نام گوشی اندروید</string>
+    <string name="settings_save">ذخیره</string>
+    <string name="settings_device_id">شناسه دستگاه</string>
+    <string name="settings_device_name_saved">نام دستگاه ذخیره شد</string>
+
+    <string name="settings_sync_section">همگام‌سازی و اتصال</string>
+    <string name="settings_auto_reconnect">اتصال خودکار</string>
+    <string name="settings_auto_reconnect_desc">برقراری خودکار ارتباط هنگام در دسترس بودن رایانه</string>
+    <string name="settings_notif_sync">همگام‌سازی اعلان‌ها</string>
+    <string name="settings_notif_sync_desc">ارسال اعلان‌های گوشی به رایانه</string>
+    <string name="settings_exclude_sys">نادیده گرفتن برنامه‌های سیستمی</string>
+    <string name="settings_exclude_sys_desc">عدم ارسال اعلان‌های سیستمی پس‌زمینه اندروید</string>
+    <string name="settings_app_filter">فیلتر برنامه‌ها</string>
+    <string name="settings_app_filter_none">همه برنامه‌های کاربری مجاز هستند</string>
+    <string name="settings_app_filter_count">%1$d برنامه بی‌صدا شده</string>
+    <string name="settings_choose_apps">انتخاب برنامه‌ها</string>
+    <string name="settings_clipboard_sync">دریافت کلیپ‌بورد رایانه</string>
+    <string name="settings_clipboard_sync_desc">بروزرسانی کلیپ‌بورد گوشی هنگام کپی در رایانه</string>
+
+    <string name="settings_qs_section">کاشی تنظیمات سریع</string>
+    <string name="settings_qs_desc">کاشی «ارسال کلیپ‌بورد» را به پنل اعلان اندروید اضافه کنید تا متن کپی‌شده با یک ضربه به رایانه ارسال شود.</string>
+    <string name="settings_pairing_section">جفت‌سازی</string>
+    <string name="settings_paired_to">جفت‌شده با %1$s (%2$s)</string>
+    <string name="settings_no_pc_paired">در حال حاضر رایانه‌ای جفت نشده است</string>
+    <string name="settings_unpair_btn">لغو جفت‌سازی و حذف رایانه</string>
+    <string name="settings_unpair_dialog_title">لغو جفت‌سازی با رایانه؟</string>
+    <string name="settings_unpair_dialog_body">این کار اتصال Seam را قطع کرده و اطلاعات میزبان، پورت، توکن و بلوتوث ذخیره‌شده را پاک می‌کند.</string>
+    <string name="settings_unpair_confirm">لغو جفت‌سازی</string>
+    <string name="settings_cancel">انصراف</string>
+    <string name="settings_unpaired_toast">جفت‌سازی رایانه حذف شد</string>
+
+    <string name="settings_filter_sheet_title">فیلتر اعلان برنامه‌ها</string>
+    <string name="settings_filter_sheet_desc">برنامه‌هایی را که نمی‌خواهید اعلانشان به رایانه ارسال شود خاموش کنید.</string>
+    <string name="settings_filter_loading">در حال بارگذاری برنامه‌ها…</string>
+</resources>

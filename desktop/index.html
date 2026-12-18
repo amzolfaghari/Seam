@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/seam-icon.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Seam</title>
+    <script>
+      (function () {
+        try {
+          var theme = localStorage.getItem("seam-theme") || localStorage.getItem("pulselink-theme") || "dark";
+          var lang = localStorage.getItem("seam-lang") || localStorage.getItem("pulselink-lang") || "en";
+          var resolved =
+            theme === "system"
+              ? window.matchMedia("(prefers-color-scheme: dark)").matches
+                ? "dark"
+                : "light"
+              : theme === "light"
+                ? "light"
+                : "dark";
+          var root = document.documentElement;
+          root.dataset.theme = resolved;
+          root.classList.toggle("dark", resolved === "dark");
+          root.style.colorScheme = resolved;
+          root.lang = lang === "fa" ? "fa" : "en";
+          root.dir = lang === "fa" ? "rtl" : "ltr";
+        } catch (_) {}
+      })();
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
