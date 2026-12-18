@@ -145,7 +145,7 @@ jobs:
           merge-multiple: true
 
       - name: List release assets
-        run: ls -lh release-assets
+        run: find release-assets -type f -exec ls -lh {} +
 
       - name: Create GitHub Release
         uses: softprops/action-gh-release@v2
@@ -154,4 +154,8 @@ jobs:
           generate_release_notes: true
           draft: false
           prerelease: false
-          files: release-assets/*
+          files: |
+            release-assets/**/*.AppImage
+            release-assets/**/*.deb
+            release-assets/**/*.rpm
+            release-assets/*.apk
