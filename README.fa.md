@@ -4,24 +4,27 @@
   <a href="./README.md">English</a> | <strong>فارسی</strong>
 </p>
 
-<img src="./desktop/public/seam-icon.svg" width="88" height="88" alt="لوگوی Seam" />
+<p align="center">
+  <img src="./docs/screenshots/hero-banner.jpg" alt="Seam — همراه محلی دسکتاپ برای اندروید" width="100%" />
+</p>
 
-# Seam
-
-**همراه سریع، سبک و کاملاً محلی برای اتصال گوشی اندروید به دسکتاپ لینوکس — بدون نیاز به سرور ابری، حساب کاربری یا ردیابی.**
+<p dir="rtl">
+  <strong>همراه سریع، سبک و کاملاً محلی برای اتصال گوشی اندروید به دسکتاپ لینوکس — بدون سرور ابری، حساب کاربری یا ردیابی.</strong>
+</p>
 
 <p>
-  <a href="https://github.com/amzolfaghari/Seam/releases/latest">
-    <img src="https://img.shields.io/github/v/release/amzolfaghari/Seam?style=flat-square&color=6366F1&label=Release" alt="آخرین نسخه" />
-  </a>
-  <a href="./LICENSE">
-    <img src="https://img.shields.io/github/license/amzolfaghari/Seam?style=flat-square&color=10B981&label=License" alt="مجوز MIT" />
-  </a>
-  <a href="https://github.com/amzolfaghari/Seam/actions/workflows/release.yml">
-    <img src="https://img.shields.io/github/actions/workflow/status/amzolfaghari/Seam/release.yml?style=flat-square&label=Release%20CI" alt="وضعیت ساخت" />
-  </a>
+  <a href="https://github.com/amzolfaghari/Seam/releases/latest"><img src="https://img.shields.io/github/v/release/amzolfaghari/Seam?style=flat-square&color=6366F1&label=Release" alt="آخرین نسخه" /></a>
+  <a href="./LICENSE"><img src="https://img.shields.io/github/license/amzolfaghari/Seam?style=flat-square&color=10B981&label=License" alt="مجوز MIT" /></a>
+  <a href="https://github.com/amzolfaghari/Seam/actions/workflows/release.yml"><img src="https://img.shields.io/github/actions/workflow/status/amzolfaghari/Seam/release.yml?style=flat-square&label=Release%20CI" alt="وضعیت ساخت" /></a>
   <img src="https://img.shields.io/badge/Platform-Linux%20%7C%20Android-09090B?style=flat-square" alt="پلتفرم‌ها: لینوکس و اندروید" />
   <img src="https://img.shields.io/badge/Stack-Rust%20%C2%B7%20Tauri%20v2%20%C2%B7%20Kotlin%20Compose-4F46E5?style=flat-square" alt="فناوری‌ها" />
+</p>
+
+<p dir="rtl">
+  <a href="https://github.com/amzolfaghari/Seam/releases/latest">دانلود آخرین نسخه</a> ·
+  <a href="#permissions">دسترسی‌ها و حریم خصوصی</a> ·
+  <a href="#quick-start">شروع سریع</a> ·
+  <a href="#faq">رفع اشکال</a>
 </p>
 
 </div>
@@ -32,19 +35,21 @@
 
 ## فهرست مطالب
 
-- [Seam چیست؟](#seam-چیست)
-- [تصاویر محیط برنامه](#تصاویر-محیط-برنامه)
-- [امکانات کلیدی](#امکانات-کلیدی)
-- [حریم خصوصی، امنیت و معماری](#حریم-خصوصی-امنیت-و-معماری)
-- [راهنمای دسترسی‌های اندروید و اعتمادسازی](#راهنمای-دسترسیهای-اندروید-و-اعتمادسازی)
-- [نصب و راه‌اندازی سریع](#نصب-و-راه‌اندازی-سریع)
-- [رفع اشکال و پرسش‌های متداول](#رفع-اشکال-و-پرسشهای-متداول)
-- [ساخت از سورس‌کد](#ساخت-از-سورسکد)
-- [نقشه راه](#نقشه-راه)
-- [مشارکت در پروژه](#مشارکت-در-پروژه)
-- [مجوز انتشار](#مجوز-انتشار)
+- [Seam چیست؟](#what-is-seam)
+- [تصاویر محیط برنامه](#screenshots)
+- [امکانات کلیدی](#features)
+- [حریم خصوصی، امنیت و معماری](#security)
+- [راهنمای دسترسی‌های اندروید و اعتمادسازی](#permissions)
+- [نصب و راه‌اندازی سریع](#install)
+- [رفع اشکال و پرسش‌های متداول](#faq)
+- [ساخت از سورس‌کد](#build)
+- [نقشه راه](#roadmap)
+- [مشارکت در پروژه](#contributing)
+- [مجوز انتشار](#license)
 
 ---
+
+<a id="what-is-seam"></a>
 
 ## Seam چیست؟
 
@@ -54,10 +59,9 @@
 
 ---
 
-## تصاویر محیط برنامه
+<a id="screenshots"></a>
 
-> [!NOTE]
-> مسیر تصاویر در پوشه `docs/screenshots/` تنظیم شده است. با قرار دادن فایل‌های `desktop-dark.png`، `desktop-light.png` و `android.png` در [`docs/screenshots/`](./docs/screenshots/)، جدول پیش‌نمایش زیر به صورت خودکار تکمیل می‌شود.
+## تصاویر محیط برنامه
 
 </div>
 
@@ -88,6 +92,8 @@
 
 ---
 
+<a id="features"></a>
+
 ## امکانات کلیدی
 
 | بخش | قابلیت‌ها |
@@ -102,17 +108,22 @@
 
 ---
 
+<a id="security"></a>
+
 ## حریم خصوصی، امنیت و معماری
 
 - **انتقال ۱۰۰٪ محلی:** تمام اعلان‌ها، پیامک‌ها، مخاطبین، کلیپ‌بورد و فایل‌ها مستقیماً بین گوشی و رایانه شما (از طریق شبکه محلی، کابل USB یا بلوتوث) ردوبدل می‌شوند و هرگز به هیچ سرور خارجی ارسال نمی‌گردند.
 - **احراز هویت با توکن اختصاصی:** نسخه دسکتاپ یک توکن امنیتی ماندگار تولید کرده و در کد QR جفت‌سازی (`pl: 1`) قرار می‌دهد. اتصال WebSocket/RFCOMM باید ظرف ۱۰ ثانیه احراز هویت شود و تمام درخواست‌های انتقال فایل HTTP نیازمند هدر `Authorization: Bearer <token>` هستند.
 - **استفاده از یک پورت واحد (`51820/tcp`):** سرور Rust دسکتاپ (مبتنی بر Tokio) هم فرمان‌های JSON در WebSocket و هم انتقال باینری فایل‌ها در HTTP/1.1 را روی پورت `51820` مدیریت می‌کند.
+- **نکته امنیت انتقال:** ارتباط وای‌فای محلی در حال حاضر از WebSocket (`ws://`) و HTTP (`http://`) احراز هویت‌شده با توکن (بدون TLS) استفاده می‌کند. در شبکه‌های وای‌فای عمومی و ناامن، استفاده از حالت **کابل USB** (تونل روی `127.0.0.1` با `adb reverse`) پیشنهاد می‌شود.
 - **ساختار ماژولار:**
   - **دسکتاپ (`/desktop`):** هسته Rust (`src-tauri`) مدیریت شبکه، بلوتوث (`bluer`)، پل USB، کشف mDNS، کلیپ‌بورد (`arboard`) و پخش صدا را بر عهده دارد و رابط کاربری با React + TypeScript + Zustand ساخته شده است.
-  - **اندروید (`/android`):** سرویس پس‌زمینه (`PulseLinkService`) همراه با سرویس‌های اعلان، تماس، پیامک و انتقال فایل با رابط کاربری Jetpack Compose هماهنگ است.
+  - **اندروید (`/android`):** سرویس همگام‌سازی پس‌زمینه Seam همراه با ماژول‌های اعلان، تماس، پیامک و انتقال فایل با رابط کاربری Jetpack Compose هماهنگ است.
   - **مشخصات پروتکل:** مستندات کامل بسته‌های ارتباطی در [`docs/PROTOCOL.md`](./docs/PROTOCOL.md) قابل مشاهده است.
 
 ---
+
+<a id="permissions"></a>
 
 ## راهنمای دسترسی‌های اندروید و اعتمادسازی
 
@@ -144,41 +155,46 @@
 
 ---
 
+<a id="install"></a>
+
 ## نصب و راه‌اندازی سریع
 
 آخرین نسخه منتشرشده را از صفحه [**آخرین انتشار در گیت‌هاب**](https://github.com/amzolfaghari/Seam/releases/latest) دریافت کنید:
 
 ### دسکتاپ لینوکس
 
-- **فایل همگانی `.AppImage`:**
-  </div>
+#### فایل همگانی `.AppImage`
 
-  ```bash
-  chmod +x Seam_*.AppImage
-  ./Seam_*.AppImage
-  ```
+</div>
 
-  <div dir="rtl">
+```bash
+chmod +x Seam_*.AppImage
+./Seam_*.AppImage
+```
 
-  > **نکته:** برای افزودن آسان `.AppImage` به منوی برنامه‌ها می‌توانید از ابزار [Gear Lever](https://flathub.org/apps/it.mijorus.gearlever) استفاده کنید.
+<div dir="rtl">
 
-- **دبیان / اوبونتو (`.deb`):**
-  </div>
+> **نکته:** برای افزودن آسان `.AppImage` به منوی برنامه‌ها می‌توانید از ابزار [Gear Lever](https://flathub.org/apps/it.mijorus.gearlever) استفاده کنید.
 
-  ```bash
-  sudo apt install ./Seam_*.deb
-  ```
+#### دبیان / اوبونتو (`.deb`)
 
-  <div dir="rtl">
+</div>
 
-- **فدورا / RHEL (`.rpm`):**
-  </div>
+```bash
+sudo apt install ./Seam_*.deb
+```
 
-  ```bash
-  sudo dnf install ./Seam-*.rpm
-  ```
+<div dir="rtl">
 
-  <div dir="rtl">
+#### فدورا / RHEL (`.rpm`)
+
+</div>
+
+```bash
+sudo dnf install ./Seam-*.rpm
+```
+
+<div dir="rtl">
 
 ### برنامه اندروید
 
@@ -190,32 +206,37 @@
 
 برای استفاده از اتصال **کابل USB** (`adb reverse`) و **نمایش صفحه گوشی** (پیشنهاد می‌شود `scrcpy` نسخه ۳.۰ به بالا نصب باشد):
 
-- **آرچ / کچی‌اواس (Arch / CachyOS):**
-  </div>
+#### آرچ / کچی‌اواس (Arch / CachyOS)
 
-  ```bash
-  sudo pacman -S android-tools scrcpy
-  ```
+</div>
 
-  <div dir="rtl">
+```bash
+sudo pacman -S android-tools scrcpy
+```
 
-- **اوبونتو / دبیان (Ubuntu / Debian):**
-  </div>
+<div dir="rtl">
 
-  ```bash
-  sudo apt install adb scrcpy
-  ```
+#### اوبونتو / دبیان (Ubuntu / Debian)
 
-  <div dir="rtl">
+</div>
 
-- **فدورا (Fedora):**
-  </div>
+```bash
+sudo apt install adb scrcpy
+```
 
-  ```bash
-  sudo dnf install android-tools scrcpy
-  ```
+<div dir="rtl">
 
-  <div dir="rtl">
+#### فدورا (Fedora)
+
+</div>
+
+```bash
+sudo dnf install android-tools scrcpy
+```
+
+<div dir="rtl">
+
+<a id="quick-start"></a>
 
 ### شروع سریع در ۳ مرحله
 
@@ -224,6 +245,8 @@
 ۳. کد QR را اسکن کنید؛ اطلاعات وای‌فای، USB و بلوتوث هم‌زمان تنظیم شده و اتصال برقرار می‌شود.
 
 ---
+
+<a id="faq"></a>
 
 ## رفع اشکال و پرسش‌های متداول
 
@@ -248,7 +271,7 @@ sudo firewall-cmd --add-port=51820/tcp --permanent && sudo firewall-cmd --reload
 <summary><strong>اتصال اندروید پس از خاموش شدن صفحه قطع می‌شود</strong></summary>
 
 <div dir="rtl">
-در اندروید وارد <strong>تنظیمات ← دسترسی‌ها</strong> شوید و گزینه <strong>مصرف باتری نامحدود</strong> را فعال کنید تا سیستم‌عامل سرویس همگام‌سازی را متوقف نکند.
+در اندروید وارد <strong>تنظیمات ← دسترسی‌ها</strong> شوید و گزینه <strong>مصرف باتری نامحدود</strong> را فعال کنید تا سیستم‌عامل سرویس همگام‌سازی پس‌زمینه Seam را متوقف نکند.
 </div>
 
 </details>
@@ -268,7 +291,7 @@ sudo firewall-cmd --add-port=51820/tcp --permanent && sudo firewall-cmd --reload
 <summary><strong>خطای "For your security, this setting is currently unavailable" در اندروید ۱۳+</strong></summary>
 
 <div dir="rtl">
-مطابق راهنمای بخش <a href="#راهنمای-دسترسیهای-اندروید-و-اعتمادسازی">دسترسی‌های اندروید</a> عمل کنید: <strong>اطلاعات برنامه ← منوی ⋮ ← Allow restricted settings</strong>.
+مطابق راهنمای بخش <a href="#permissions">دسترسی‌های اندروید</a> عمل کنید: <strong>اطلاعات برنامه ← منوی ⋮ ← Allow restricted settings</strong>.
 </div>
 
 </details>
@@ -281,12 +304,16 @@ Seam هنگام تشخیص Wayland و درایور NVIDIA به صورت خودک
 </div>
 
 ```bash
+WEBKIT_DISABLE_DMABUF_RENDERER=1 ./Seam_*.AppImage
+# یا در صورت نصب سیستمی:
 WEBKIT_DISABLE_DMABUF_RENDERER=1 seam
 ```
 
 </details>
 
 ---
+
+<a id="build"></a>
 
 ## ساخت از سورس‌کد
 
@@ -327,13 +354,15 @@ cd android
 # اجرای تست‌های واحد و ساخت نسخه آزمایشی
 ./gradlew assembleDebug testDebugUnitTest
 
-# ساخت نسخه نهایی APK
+# ساخت نسخه نهایی APK (در صورت تنظیم متغیرهای محیطی KEYSTORE_PATH از آن‌ها استفاده می‌کند، وگرنه به امضای debug برمی‌گردد)
 ./gradlew assembleRelease
 ```
 
 <div dir="rtl">
 
 ---
+
+<a id="roadmap"></a>
 
 ## نقشه راه
 
@@ -348,11 +377,14 @@ cd android
 - [x] پوسته‌های تیره/روشن/سیستم و بومی‌سازی کامل فارسی (RTL) و انگلیسی
 
 ### برنامه‌های آینده
+- [ ] رمزنگاری اختیاری ارتباط شبکه محلی با TLS (`wss://` و `https://`)
 - [ ] انتشار نسخه ویندوز (`.msi` / `.exe`)
 - [ ] ارائه بسته مخزن AUR برای آرچ لینوکس (`seam-bin`)
 - [ ] کنترل پخش رسانه (Media Controls) و نمودارهای وضعیت باتری/شبکه
 
 ---
+
+<a id="contributing"></a>
 
 ## مشارکت در پروژه
 
@@ -362,6 +394,8 @@ cd android
 ۲. مخزن را Fork کرده، تغییرات خود را روی یک شاخه جدید اعمال کنید و پیش از ارسال PR تست‌های دسکتاپ و اندروید را اجرا نمایید.
 
 ---
+
+<a id="license"></a>
 
 ## مجوز انتشار
 

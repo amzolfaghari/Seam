@@ -4,24 +4,23 @@
   <strong>English</strong> | <a href="./README.fa.md">فارسی</a>
 </p>
 
-<img src="./desktop/public/seam-icon.svg" width="88" height="88" alt="Seam Logo" />
-
-# Seam
-
-**A fast, local-first desktop-to-Android companion — built for privacy, speed, and zero cloud dependencies.**
+<p align="center">
+  <img src="./docs/screenshots/hero-banner.jpg" alt="Seam — Local-first desktop companion for Android" width="100%" />
+</p>
 
 <p>
-  <a href="https://github.com/amzolfaghari/Seam/releases/latest">
-    <img src="https://img.shields.io/github/v/release/amzolfaghari/Seam?style=flat-square&color=6366F1&label=Release" alt="Latest Release" />
-  </a>
-  <a href="./LICENSE">
-    <img src="https://img.shields.io/github/license/amzolfaghari/Seam?style=flat-square&color=10B981&label=License" alt="MIT License" />
-  </a>
-  <a href="https://github.com/amzolfaghari/Seam/actions/workflows/release.yml">
-    <img src="https://img.shields.io/github/actions/workflow/status/amzolfaghari/Seam/release.yml?style=flat-square&label=Release%20CI" alt="Release CI" />
-  </a>
+  <a href="https://github.com/amzolfaghari/Seam/releases/latest"><img src="https://img.shields.io/github/v/release/amzolfaghari/Seam?style=flat-square&color=6366F1&label=Release" alt="Latest Release" /></a>
+  <a href="./LICENSE"><img src="https://img.shields.io/github/license/amzolfaghari/Seam?style=flat-square&color=10B981&label=License" alt="MIT License" /></a>
+  <a href="https://github.com/amzolfaghari/Seam/actions/workflows/release.yml"><img src="https://img.shields.io/github/actions/workflow/status/amzolfaghari/Seam/release.yml?style=flat-square&label=Release%20CI" alt="Release CI" /></a>
   <img src="https://img.shields.io/badge/Platform-Linux%20%7C%20Android-09090B?style=flat-square" alt="Platforms: Linux and Android" />
   <img src="https://img.shields.io/badge/Stack-Rust%20%C2%B7%20Tauri%20v2%20%C2%B7%20Kotlin%20Compose-4F46E5?style=flat-square" alt="Tech Stack" />
+</p>
+
+<p>
+  <a href="https://github.com/amzolfaghari/Seam/releases/latest">Download Latest Release</a> ·
+  <a href="#android-permissions--trust-guide">Permissions &amp; Privacy</a> ·
+  <a href="#quick-start-3-steps">Quick Start</a> ·
+  <a href="#troubleshooting--faq">Troubleshooting</a>
 </p>
 
 </div>
@@ -53,9 +52,6 @@ Built with **Rust + Tauri v2 + React/TypeScript** on desktop and native **Kotlin
 ---
 
 ## Screenshots
-
-> [!NOTE]
-> Screenshot placeholders are wired to `docs/screenshots/`. Drop `desktop-dark.png`, `desktop-light.png`, and `android.png` into [`docs/screenshots/`](./docs/screenshots/) to populate the preview table below.
 
 <table>
   <thead>
@@ -101,9 +97,10 @@ Built with **Rust + Tauri v2 + React/TypeScript** on desktop and native **Kotlin
 - **100% Local Traffic:** Every packet, notification, SMS, contact, and file moves strictly between your phone and your PC over your LAN, USB cable, or direct Bluetooth link. Nothing is ever sent to external servers.
 - **Token-Authenticated Pairing:** Desktop generates a persistent shared secret token encoded in the pairing QR code (`pl: 1`). Incoming WebSocket/RFCOMM connections must authenticate within 10 seconds (`auth` → `auth_result`), and every HTTP file stream requires `Authorization: Bearer <token>`.
 - **Single-Port Multiplexing (`51820/tcp`):** Desktop runs a Tokio-based listener in Rust that handles both WebSocket JSON control frames and chunked HTTP/1.1 file streaming on the same TCP port (`51820`).
+- **Transport Security Note:** LAN Wi-Fi traffic currently uses token-authenticated plaintext WebSocket (`ws://`) and HTTP (`http://`) without TLS. On untrusted public Wi-Fi networks, prefer **USB Cable** mode (which tunnels over loopback `127.0.0.1` via `adb reverse`).
 - **Modular Clients:**
   - **Desktop (`/desktop`):** Rust backend (`src-tauri`) manages WebSocket/HTTP, Bluetooth RFCOMM (`bluer`), `adb` reverse bridging, `mdns-sd` discovery, `arboard` clipboard sync, and native toast/audio playback; React + TypeScript + Zustand renders the UI.
-  - **Android (`/android`):** Foreground service (`PulseLinkService`) maintains the persistent link alongside `PulseNotificationListener`, `CallSyncManager`, `SmsSyncManager`, `FileTransferManager`, and Jetpack Compose UI.
+  - **Android (`/android`):** Seam's background sync service maintains the persistent link alongside the notification listener, call/SMS/file managers, and Jetpack Compose UI.
   - **Shared Spec:** Full wire schema is documented in [`docs/PROTOCOL.md`](./docs/PROTOCOL.md).
 
 ---
@@ -144,22 +141,22 @@ Download the latest release files from [**Latest GitHub Release**](https://githu
 
 ### Linux Desktop
 
-- **Universal `.AppImage`:**
-  ```bash
-  chmod +x Seam_*.AppImage
-  ./Seam_*.AppImage
-  ```
-  > **Tip:** Use [Gear Lever](https://flathub.org/apps/it.mijorus.gearlever) to integrate the `.AppImage` into your app launcher with one click.
+#### Universal `.AppImage`
+```bash
+chmod +x Seam_*.AppImage
+./Seam_*.AppImage
+```
+> **Tip:** Use [Gear Lever](https://flathub.org/apps/it.mijorus.gearlever) to integrate the `.AppImage` into your app launcher with one click.
 
-- **Debian / Ubuntu (`.deb`):**
-  ```bash
-  sudo apt install ./Seam_*.deb
-  ```
+#### Debian / Ubuntu (`.deb`)
+```bash
+sudo apt install ./Seam_*.deb
+```
 
-- **Fedora / RHEL (`.rpm`):**
-  ```bash
-  sudo dnf install ./Seam-*.rpm
-  ```
+#### Fedora / RHEL (`.rpm`)
+```bash
+sudo dnf install ./Seam-*.rpm
+```
 
 ### Android App
 
@@ -171,18 +168,20 @@ Download the latest release files from [**Latest GitHub Release**](https://githu
 
 To use **USB Cable** mode (`adb reverse`) and **Screen Mirroring** (`scrcpy` v3.0+ recommended for App Streaming), install `adb` and `scrcpy`:
 
-- **Arch / CachyOS:**
-  ```bash
-  sudo pacman -S android-tools scrcpy
-  ```
-- **Ubuntu / Debian:**
-  ```bash
-  sudo apt install adb scrcpy
-  ```
-- **Fedora:**
-  ```bash
-  sudo dnf install android-tools scrcpy
-  ```
+#### Arch / CachyOS
+```bash
+sudo pacman -S android-tools scrcpy
+```
+
+#### Ubuntu / Debian
+```bash
+sudo apt install adb scrcpy
+```
+
+#### Fedora
+```bash
+sudo dnf install android-tools scrcpy
+```
 
 ### Quick Start (3 Steps)
 
@@ -212,7 +211,7 @@ sudo firewall-cmd --add-port=51820/tcp --permanent && sudo firewall-cmd --reload
 <details>
 <summary><strong>Android disconnects in the background when the screen turns off</strong></summary>
 
-Enable **Unrestricted Battery** in **Settings → Permissions** on Android so your OEM battery optimizer does not suspend `PulseLinkService` while idle.
+Enable **Unrestricted Battery** in **Settings → Permissions** on Android so your OEM battery optimizer does not suspend Seam's background sync service while idle.
 
 </details>
 
@@ -238,6 +237,8 @@ See the [Android 13+ Restricted Settings](#android-permissions--trust-guide) gui
 Seam automatically sets `WEBKIT_DISABLE_DMABUF_RENDERER=1` when it detects Wayland with an active NVIDIA driver. If you still see rendering issues on an edge-case compositor/GPU setup, launch with:
 
 ```bash
+WEBKIT_DISABLE_DMABUF_RENDERER=1 ./Seam_*.AppImage
+# or if installed system-wide:
 WEBKIT_DISABLE_DMABUF_RENDERER=1 seam
 ```
 
@@ -297,6 +298,7 @@ cd android
 - [x] Dark / Light / System themes and full English + Persian (`fa`) RTL localization
 
 ### Upcoming
+- [ ] Optional TLS / encrypted LAN transport (`wss://` & `https://`)
 - [ ] Windows desktop builds & installer (`.msi` / `.exe`)
 - [ ] Arch Linux AUR package (`seam-bin`)
 - [ ] Media playback remote controls & battery/network telemetry charts
