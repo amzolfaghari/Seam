@@ -3,6 +3,8 @@ node_modules/
 dist/
 desktop/dist/
 desktop/node_modules/
+website/dist/
+website/node_modules/
 *.tsbuildinfo
 
 # Rust & Tauri

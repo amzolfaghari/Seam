@@ -1,0 +1,150 @@
+@import "tailwindcss";
+
+@theme inline {
+  --font-sans: "Geist Variable", "Inter", "Vazirmatn", ui-sans-serif, system-ui, -apple-system,
+    "Segoe UI", sans-serif;
+  --font-mono: "Geist Mono Variable", "JetBrains Mono", ui-monospace, "SF Mono", Consolas,
+    monospace;
+
+  --color-canvas: #09090b;
+  --color-canvas-deep: #0b0d12;
+  --color-surface: #111115;
+  --color-elevated: #15161c;
+  --color-raised: #1a1b23;
+
+  --color-fg: #f8fafc;
+  --color-muted: #a1a1aa;
+  --color-subtle: #71717a;
+
+  --color-indigo-brand: #6366f1;
+  --color-indigo-bright: #6e73ff;
+  --color-emerald-brand: #10b981;
+  --color-cyan-brand: #06b6d4;
+  --color-blue-brand: #3b82f6;
+  --color-amber-brand: #f59e0b;
+}
+
+:root {
+  color-scheme: dark;
+  --border-hairline: rgba(255, 255, 255, 0.08);
+  --border-hover: rgba(255, 255, 255, 0.16);
+  --ring-focus: rgba(110, 115, 255, 0.5);
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    background-color: #09090b;
+    color: #f8fafc;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+  }
+
+  body {
+    background-color: #09090b;
+    color: #f8fafc;
+    font-family: var(--font-sans);
+    font-feature-settings: "cv11", "ss01";
+    overflow-x: hidden;
+  }
+
+  html[lang="fa"] body {
+    font-family: "Vazirmatn", "Geist Variable", ui-sans-serif, system-ui, sans-serif;
+  }
+
+  html[lang="fa"] :not(.font-mono) {
+    letter-spacing: 0 !important;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--ring-focus);
+    outline-offset: 2px;
+  }
+
+  ::selection {
+    background: rgba(99, 102, 241, 0.28);
+    color: #f8fafc;
+  }
+
+  ::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+  }
+  ::-webkit-scrollbar-track {
+    background: #09090b;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: rgba(255, 255, 255, 0.12);
+    border-radius: 999px;
+    border: 3px solid #09090b;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: rgba(255, 255, 255, 0.22);
+  }
+}
+
+/* Micro-dot architectural grid with soft radial fade */
+.bg-micro-dots {
+  background-image: radial-gradient(rgba(255, 255, 255, 0.075) 1px, transparent 1px);
+  background-size: 24px 24px;
+}
+
+.mask-radial-fade {
+  mask-image: radial-gradient(ellipse 75% 65% at 50% 30%, #000 35%, transparent 100%);
+  -webkit-mask-image: radial-gradient(ellipse 75% 65% at 50% 30%, #000 35%, transparent 100%);
+}
+
+/* Hairline Seam surface card */
+.seam-card {
+  background-color: #111115;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  transition: border-color 180ms ease, background-color 180ms ease;
+}
+
+.seam-card:hover {
+  border-color: rgba(255, 255, 255, 0.16);
+}
+
+/* Controlled spotlight hover card */
+.spotlight-card {
+  position: relative;
+  background-color: #111115;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  transition: border-color 200ms ease;
+}
+
+.spotlight-card:hover {
+  border-color: rgba(255, 255, 255, 0.16);
+}
+
+.spotlight-card::before {
+  content: "";
+  pointer-events: none;
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  opacity: 0;
+  transition: opacity 250ms ease;
+  background: radial-gradient(
+    420px circle at var(--spot-x, 50%) var(--spot-y, 0%),
+    rgba(99, 102, 241, 0.09),
+    transparent 65%
+  );
+}
+
+.spotlight-card:hover::before {
+  opacity: 1;
+}
+
+.bidi-ltr {
+  direction: ltr;
+  unicode-bidi: isolate;
+}
+
+.tabular {
+  font-variant-numeric: tabular-nums;
+}

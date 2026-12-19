@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en" dir="ltr" class="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="icon" type="image/svg+xml" href="/seam-icon.svg" />
+
+    <title>Seam — Local-First Desktop-to-Android Companion</title>
+    <meta
+      name="description"
+      content="A fast, local-first desktop-to-Android companion built with Rust + Tauri v2 and Kotlin + Jetpack Compose. Live notifications, Auto-OTP, calls, SMS, file transfers, clipboard sync, and screen mirroring with zero cloud servers."
+    />
+    <meta name="theme-color" content="#09090B" />
+    <meta name="author" content="Amin Zolfaghari (@amzolfaghari)" />
+    <link rel="canonical" href="https://amzolfaghari.github.io/Seam/" />
+
+    <!-- OpenGraph -->
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Seam" />
+    <meta property="og:title" content="Seam — Local-First Desktop-to-Android Companion" />
+    <meta
+      property="og:description"
+      content="Link your Android phone and Linux desktop over Wi-Fi, USB, or Bluetooth. Zero cloud servers, zero accounts, zero telemetry."
+    />
+    <meta property="og:url" content="https://amzolfaghari.github.io/Seam/" />
+    <meta
+      property="og:image"
+      content="https://amzolfaghari.github.io/Seam/screenshots/hero-banner.jpg"
+    />
+
+    <!-- Twitter / X -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Seam — Local-First Desktop-to-Android Companion" />
+    <meta
+      name="twitter:description"
+      content="Link your Android phone and Linux desktop over Wi-Fi, USB, or Bluetooth. Zero cloud servers, zero accounts, zero telemetry."
+    />
+    <meta
+      name="twitter:image"
+      content="https://amzolfaghari.github.io/Seam/screenshots/hero-banner.jpg"
+    />
+
+    <script>
+      (function () {
+        try {
+          var lang = localStorage.getItem("seam-web-lang");
+          var isFa = lang === "fa";
+          document.documentElement.lang = isFa ? "fa" : "en";
+          document.documentElement.dir = isFa ? "rtl" : "ltr";
+        } catch (_) {}
+      })();
+    </script>
+  </head>
+  <body class="bg-[#09090B] text-[#F8FAFC] antialiased">
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
